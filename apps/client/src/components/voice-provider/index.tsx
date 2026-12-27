@@ -17,8 +17,10 @@ import {
   postNoiseGateWorkletConfig
 } from '@/helpers/audio-worklet/noise-gate-worklet';
 import { createNsChain } from '@/helpers/audio-worklet/ns-worklet';
+import { postVozLimpaConfig } from '@/helpers/audio-worklet/vozlimpa-worklet';
 import {
   getMicrophoneProcessingConstraints,
+  supportsNoiseGate,
   usesCustomNoiseSuppression,
   VOICE_OPUS_OPTIONS
 } from '@/helpers/microphone-profile';
@@ -611,6 +613,7 @@ const VoiceProvider = memo(({ children }: TVoiceProviderProps) => {
     null
   );
   const nsAudioContextsRef = useRef<AudioContext[]>([]);
+  const nsNodeRef = useRef<AudioWorkletNode | null>(null);
   // every release invalidates a start that is still waiting for the browser or for the
   // voice filter to load, so leaving and rejoining fast cannot keep two of them alive
   const micStartIdRef = useRef(0);
@@ -645,6 +648,7 @@ const VoiceProvider = memo(({ children }: TVoiceProviderProps) => {
 
     nsAudioContextsRef.current.forEach((ctx) => ctx.close());
     nsAudioContextsRef.current = [];
+    nsNodeRef.current = null;
 
     rawMicrophoneStreamRef.current
       ?.getTracks()
@@ -678,6 +682,13 @@ const VoiceProvider = memo(({ children }: TVoiceProviderProps) => {
       )
     });
   }, [devices.noiseGateThresholdDb]);
+
+  // applied live, without restarting the microphone
+  useEffect(() => {
+    if (!nsNodeRef.current) return;
+
+    postVozLimpaConfig(nsNodeRef.current, devices.voiceFilter);
+  }, [devices.voiceFilter]);
 
   const startMicStream = useCallback(async () => {
     voiceLogger.info('mic: starting');
@@ -728,7 +739,9 @@ const VoiceProvider = memo(({ children }: TVoiceProviderProps) => {
       const rawAudioTrack = rawStream.getAudioTracks()[0];
 
       if (rawAudioTrack) {
-        const shouldUseNoiseGate = !!devices.noiseGateEnabled;
+        const shouldUseNoiseGate =
+          !!devices.noiseGateEnabled &&
+          supportsNoiseGate(devices.noiseSuppression);
         const noiseGateAvailability = getNoiseGateWorkletAvailabilitySnapshot();
         let transmitTrack: MediaStreamTrack = rawAudioTrack;
         let transmitStream: MediaStream = rawStream;
@@ -806,7 +819,8 @@ const VoiceProvider = memo(({ children }: TVoiceProviderProps) => {
           try {
             const chain = await createNsChain(
               devices.noiseSuppression,
-              transmitStream
+              transmitStream,
+              devices.voiceFilter
             );
 
             if (isStale()) {
@@ -815,6 +829,7 @@ const VoiceProvider = memo(({ children }: TVoiceProviderProps) => {
             }
 
             nsAudioContextsRef.current = chain.contexts;
+            nsNodeRef.current = chain.node ?? null;
             transmitTrack = chain.outputTrack;
             transmitStream = new MediaStream([chain.outputTrack]);
             voiceLogger.info('mic: noise suppression ready');
@@ -911,6 +926,7 @@ const VoiceProvider = memo(({ children }: TVoiceProviderProps) => {
     devices.autoGainControl,
     devices.echoCancellation,
     devices.noiseSuppression,
+    devices.voiceFilter,
     devices.noiseGateEnabled,
     devices.noiseGateThresholdDb
   ]);
