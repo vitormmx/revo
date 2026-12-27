@@ -778,5 +778,6 @@
   "revoVoiceTitle": "Sua voz. Do seu jeito.",
   "revoVoiceTransport": "Opus 96 kbps · 48 kHz · recuperação de perda de pacotes",
   "noiseSuppressionDeepFilterName": "DeepFilterNet3",
-  "deepFilterLoading": "Carregando o filtro de voz. O primeiro uso pode levar alguns instantes."
+  "deepFilterLoading": "Carregando o filtro de voz. O primeiro uso pode levar alguns instantes.",
+  "noiseSuppressionUnavailable": "A supressão de ruído está indisponível. Seu microfone está sendo enviado sem filtro."
 }

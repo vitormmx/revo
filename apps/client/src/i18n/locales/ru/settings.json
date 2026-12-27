@@ -787,5 +787,6 @@
   "revoVoiceTitle": "Ваш голос. Ваши настройки.",
   "revoVoiceTransport": "Opus 96 кбит/с · 48 кГц · восстановление потерянных пакетов",
   "noiseSuppressionDeepFilterName": "DeepFilterNet3",
-  "deepFilterLoading": "Загрузка голосового фильтра. Первый запуск может занять некоторое время."
+  "deepFilterLoading": "Загрузка голосового фильтра. Первый запуск может занять некоторое время.",
+  "noiseSuppressionUnavailable": "Шумоподавление недоступно. Микрофон передаётся без фильтра."
 }

@@ -37,6 +37,7 @@ import { releaseStalePictureInPicture } from '@/helpers/picture-in-picture';
 import { registerVoiceDebugSource } from '@/helpers/voice-debug';
 import { useScreenShareSupport } from '@/hooks/use-screen-share-support';
 import { getTRPCClient } from '@/lib/trpc';
+import { i18n } from '@/i18n';
 import { type TStreamQuality } from '@/types';
 import {
   DEFAULT_BITRATE,
@@ -610,6 +611,9 @@ const VoiceProvider = memo(({ children }: TVoiceProviderProps) => {
     null
   );
   const nsAudioContextsRef = useRef<AudioContext[]>([]);
+  // every release invalidates a start that is still waiting for the browser or for the
+  // voice filter to load, so leaving and rejoining fast cannot keep two of them alive
+  const micStartIdRef = useRef(0);
   const micMutedRef = useRef(ownVoiceState.micMuted);
 
   const syncTransmitMicrophoneTrackState = useCallback(() => {
@@ -626,6 +630,8 @@ const VoiceProvider = memo(({ children }: TVoiceProviderProps) => {
 
   const cleanupMicProcessingResources = useCallback(() => {
     voiceLogger.info('mic: releasing capture resources');
+
+    micStartIdRef.current += 1;
 
     if (microphoneNoiseGateWorkletNodeRef.current) {
       microphoneNoiseGateWorkletNodeRef.current.disconnect();
@@ -674,10 +680,13 @@ const VoiceProvider = memo(({ children }: TVoiceProviderProps) => {
   }, [devices.noiseGateThresholdDb]);
 
   const startMicStream = useCallback(async () => {
-    try {
-      voiceLogger.info('mic: starting');
-      cleanupMicProcessingResources();
+    voiceLogger.info('mic: starting');
+    cleanupMicProcessingResources();
 
+    const startId = micStartIdRef.current;
+    const isStale = () => startId !== micStartIdRef.current;
+
+    try {
       const useNsChain = usesCustomNoiseSuppression(devices.noiseSuppression);
 
       const hasSpecificMic =
@@ -703,6 +712,11 @@ const VoiceProvider = memo(({ children }: TVoiceProviderProps) => {
 
       const rawStream =
         await navigator.mediaDevices.getUserMedia(micStreamConstraints);
+
+      if (isStale()) {
+        rawStream.getTracks().forEach((track) => track.stop());
+        return;
+      }
 
       voiceLogger.info('mic: stream obtained', {
         trackId: rawStream.getAudioTracks()[0]?.id,
@@ -736,6 +750,12 @@ const VoiceProvider = memo(({ children }: TVoiceProviderProps) => {
                 holdMs: MICROPHONE_GATE_CLOSE_HOLD_MS
               }
             );
+
+            if (isStale()) {
+              audioContext.close();
+              return;
+            }
+
             const destination = audioContext.createMediaStreamDestination();
 
             source.connect(noiseGateNode);
@@ -788,6 +808,12 @@ const VoiceProvider = memo(({ children }: TVoiceProviderProps) => {
               devices.noiseSuppression,
               transmitStream
             );
+
+            if (isStale()) {
+              chain.contexts.forEach((ctx) => ctx.close());
+              return;
+            }
+
             nsAudioContextsRef.current = chain.contexts;
             transmitTrack = chain.outputTrack;
             transmitStream = new MediaStream([chain.outputTrack]);
@@ -795,6 +821,12 @@ const VoiceProvider = memo(({ children }: TVoiceProviderProps) => {
           } catch (nsError) {
             voiceLogger.warn('mic: noise suppression setup failed', {
               error: nsError
+            });
+
+            if (isStale()) return;
+
+            toast.warning(i18n.t('settings:noiseSuppressionUnavailable'), {
+              id: 'noise-suppression-unavailable'
             });
           }
         }
@@ -813,11 +845,18 @@ const VoiceProvider = memo(({ children }: TVoiceProviderProps) => {
           throw new Error('Producer transport is not available');
         }
 
-        localAudioProducer.current = await producerTransport.current.produce({
+        const producer = await producerTransport.current.produce({
           track: transmitTrack,
           codecOptions: VOICE_OPUS_OPTIONS,
           appData: { kind: StreamKind.AUDIO }
         });
+
+        if (isStale()) {
+          producer.close();
+          return;
+        }
+
+        localAudioProducer.current = producer;
 
         voiceLogger.info('mic: producer created', {
           producerId: localAudioProducer.current.id
@@ -856,6 +895,8 @@ const VoiceProvider = memo(({ children }: TVoiceProviderProps) => {
         throw new Error('Failed to obtain audio track from microphone');
       }
     } catch (error) {
+      if (isStale()) return;
+
       cleanupMicProcessingResources();
       setLocalAudioStream(undefined);
       voiceLogger.error('mic: start failed', error);

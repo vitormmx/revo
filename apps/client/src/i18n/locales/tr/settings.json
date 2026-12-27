@@ -731,5 +731,6 @@
   "revoVoiceTitle": "Sesin. Senin ayarların.",
   "revoVoiceTransport": "96 kbps Opus · 48 kHz · kayıp paket kurtarma",
   "noiseSuppressionDeepFilterName": "DeepFilterNet3",
-  "deepFilterLoading": "Ses filtresi yükleniyor. İlk kullanım biraz zaman alabilir."
+  "deepFilterLoading": "Ses filtresi yükleniyor. İlk kullanım biraz zaman alabilir.",
+  "noiseSuppressionUnavailable": "Gürültü engelleme kullanılamıyor. Mikrofonunuz filtresiz gönderiliyor."
 }

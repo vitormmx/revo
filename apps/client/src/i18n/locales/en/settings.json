@@ -778,5 +778,6 @@
   "revoVoiceTitle": "Your voice. Your setup.",
   "revoVoiceTransport": "96 kbps Opus · 48 kHz · packet loss recovery",
   "noiseSuppressionDeepFilterName": "DeepFilterNet3",
-  "deepFilterLoading": "Loading the voice filter. The first use may take a moment."
+  "deepFilterLoading": "Loading the voice filter. The first use may take a moment.",
+  "noiseSuppressionUnavailable": "Noise suppression is unavailable. Your microphone is being sent without a filter."
 }

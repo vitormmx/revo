@@ -778,5 +778,6 @@
   "revoVoiceTitle": "Váš hlas. Vaše nastavení.",
   "revoVoiceTransport": "Opus 96 kb/s · 48 kHz · obnova ztracených paketů",
   "noiseSuppressionDeepFilterName": "DeepFilterNet3",
-  "deepFilterLoading": "Načítání hlasového filtru. První spuštění může chvíli trvat."
+  "deepFilterLoading": "Načítání hlasového filtru. První spuštění může chvíli trvat.",
+  "noiseSuppressionUnavailable": "Potlačení hluku není k dispozici. Mikrofon se odesílá bez filtru."
 }

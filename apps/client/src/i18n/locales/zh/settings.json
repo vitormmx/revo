@@ -778,5 +778,6 @@
   "revoVoiceTitle": "你的声音，你来掌控。",
   "revoVoiceTransport": "96 kbps Opus · 48 kHz · 丢包恢复",
   "noiseSuppressionDeepFilterName": "DeepFilterNet3",
-  "deepFilterLoading": "正在加载语音滤波器。首次使用可能需要一些时间。"
+  "deepFilterLoading": "正在加载语音滤波器。首次使用可能需要一些时间。",
+  "noiseSuppressionUnavailable": "噪音抑制不可用。您的麦克风正在以未过滤的方式发送。"
 }

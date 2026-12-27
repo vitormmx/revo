@@ -778,5 +778,6 @@
   "revoVoiceTitle": "Votre voix. Vos réglages.",
   "revoVoiceTransport": "Opus 96 kbit/s · 48 kHz · récupération des paquets perdus",
   "noiseSuppressionDeepFilterName": "DeepFilterNet3",
-  "deepFilterLoading": "Chargement du filtre vocal. La première utilisation peut prendre un instant."
+  "deepFilterLoading": "Chargement du filtre vocal. La première utilisation peut prendre un instant.",
+  "noiseSuppressionUnavailable": "La suppression du bruit est indisponible. Votre micro est envoyé sans filtre."
 }
