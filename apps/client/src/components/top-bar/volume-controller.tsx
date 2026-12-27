@@ -154,6 +154,7 @@ const VolumeController = memo(({ channelId }: VolumeControllerProps) => {
         <Button
           variant="ghost"
           size="sm"
+          aria-label={t('volumeControls')}
           className="h-6 px-2 transition-all duration-200 ease-in-out"
         >
           <Tooltip content={t('volumeControls')} asChild={false}>

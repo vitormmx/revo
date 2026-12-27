@@ -16,7 +16,10 @@ const CardTheme = memo(
         hasVideoStream
           ? { backgroundColor: '#000000' }
           : {
-              backgroundImage: `linear-gradient(${profileColor} 20%, var(--color-accent))`
+              backgroundColor: 'var(--card)',
+              backgroundImage: profileColor !== DEFAULT_PROFILE_COLOR
+                ? `linear-gradient(160deg, ${profileColor}30, transparent 65%)`
+                : undefined
             },
       [profileColor, hasVideoStream]
     );

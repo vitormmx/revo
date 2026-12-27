@@ -52,6 +52,7 @@ const VoiceOptionsController = memo(() => {
     <Popover>
       <PopoverTrigger asChild>
         <Button
+          aria-label={t('voiceOptions')}
           variant="ghost"
           size="sm"
           className="h-6 px-2 transition-all duration-200 ease-in-out"

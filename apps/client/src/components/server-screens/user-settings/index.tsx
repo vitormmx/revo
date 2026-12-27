@@ -7,6 +7,7 @@ import {
   Headphones,
   Keyboard,
   KeyRound,
+  Monitor,
   MonitorSmartphone,
   Package,
   SlidersHorizontal,
@@ -18,6 +19,7 @@ import { useTranslation } from 'react-i18next';
 import type { TServerScreenBaseProps } from '../screens';
 import { SettingsShell } from '../settings-shell';
 import { DeleteAccount } from './delete-account';
+import { DesktopAppSettings } from './desktop';
 import { Devices } from './devices';
 import { Hotkeys } from './hotkeys';
 import { Notifications } from './notifications';
@@ -70,6 +72,12 @@ const UserSettings = memo(({ close }: TUserSettingsProps) => {
         label: t('notificationsTab'),
         icon: Bell,
         content: <Notifications />
+      },
+      {
+        id: 'desktop-app',
+        label: 'Aplicativo',
+        icon: Monitor,
+        content: <DesktopAppSettings />
       },
       {
         id: 'others',

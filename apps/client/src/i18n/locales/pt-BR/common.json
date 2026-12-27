@@ -160,5 +160,21 @@
   "formatItalic": "Itálico",
   "formatCode": "Código",
   "formatCodeBlock": "Bloco de código",
-  "playVideo": "Reproduzir vídeo"
+  "playVideo": "Reproduzir vídeo",
+  "attachFile": "Anexar arquivo",
+  "emoji": "Selecionar emoji",
+  "sendMessage": "Enviar mensagem",
+  "memberOffline": "Offline",
+  "memberOnline": "Online",
+  "channelStart": "Bem-vindo a #{{name}}",
+  "conversationStart": "Sua conversa começa aqui",
+  "conversationEmpty": "Nenhuma mensagem ainda. Comece a conversa.",
+  "downloadFile": "Baixar",
+  "furiaChampion": "FURIA campeã",
+  "furiaTribute": "Salve, Professor FalleN",
+  "furiaKicker": "Counter-Strike 2",
+  "furiaGoat": "O maior que o CS já viu.",
+  "furiaPhotoCredit": "Fotos: Liquipedia",
+  "furiaProfessor": "O Professor",
+  "furiaRoster": "Elenco da FURIA"
 }

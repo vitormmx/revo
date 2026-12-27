@@ -1,3 +1,4 @@
+import { FuriaTribute } from '@/components/furia-tribute';
 import { RevoBrand } from '@/components/revo-brand';
 import { loadApp } from '@/features/app/actions';
 import { useStrictEffect } from '@/hooks/use-strict-effect';
@@ -14,10 +15,13 @@ const LoadingApp = memo(({ text = 'Loading' }: TLoadingApp) => {
   }, []);
 
   return (
-    <div className="flex flex-col justify-center items-center h-full gap-2">
-      <RevoBrand />
-      <Spinner size="lg" />
-      <span className="text-xl">{text}</span>
+    <div className="relative flex h-full flex-col items-center justify-center gap-3 p-6">
+      <FuriaTribute variant="splash" />
+      <div className="relative z-10 flex flex-col items-center gap-3">
+        <RevoBrand />
+        <Spinner size="lg" />
+        <span className="text-base text-muted-foreground">{text}</span>
+      </div>
     </div>
   );
 });

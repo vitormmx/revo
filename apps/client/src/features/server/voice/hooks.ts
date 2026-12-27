@@ -1,10 +1,13 @@
 import { useAudioLevel } from '@/components/channel-view/voice/hooks/use-audio-level';
 import { VoiceProviderContext } from '@/components/voice-provider';
+import { requestConfirmation } from '@/features/dialogs/actions';
 import type { IRootState } from '@/features/store';
 import { StreamKind } from '@sharkord/shared';
-import { useContext, useMemo } from 'react';
+import { useCallback, useContext, useMemo } from 'react';
+import { useTranslation } from 'react-i18next';
 import { useSelector } from 'react-redux';
 import { useIsOwnUser } from '../users/hooks';
+import { leaveVoice } from './actions';
 import {
   alwaysShowVoiceControlsSelector,
   hideNonVideoParticipantsSelector,
@@ -47,6 +50,28 @@ export const useVoice = () => {
 };
 
 export const useOwnVoiceState = () => useSelector(ownVoiceStateSelector);
+
+// leaving the call also ends an active screen share, which people used to hit
+// by accident while looking for the stop sharing button, so ask first
+export const useLeaveVoice = () => {
+  const { t } = useTranslation('sidebar');
+  const { sharingScreen } = useOwnVoiceState();
+
+  return useCallback(async () => {
+    if (sharingScreen) {
+      const confirmed = await requestConfirmation({
+        title: t('leaveWhileSharingTitle'),
+        message: t('leaveWhileSharingMsg'),
+        confirmLabel: t('leaveCall'),
+        variant: 'danger'
+      });
+
+      if (!confirmed) return;
+    }
+
+    leaveVoice({ reason: 'user_disconnect_button' });
+  }, [sharingScreen, t]);
+};
 
 export const usePinnedCard = () => useSelector(pinnedCardSelector);
 

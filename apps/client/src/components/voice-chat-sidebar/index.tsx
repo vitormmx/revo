@@ -5,9 +5,9 @@ import { useVoiceChatSidebar } from '@/features/app/hooks';
 import { LocalStorageKey } from '@/helpers/storage';
 import { memo } from 'react';
 
-const MIN_WIDTH = 360;
+const MIN_WIDTH = 288;
 const MAX_WIDTH = 600;
-const DEFAULT_WIDTH = 384;
+const DEFAULT_WIDTH = 288;
 
 const VoiceChatSidebar = memo(() => {
   const { isOpen, channelId } = useVoiceChatSidebar();
@@ -24,7 +24,7 @@ const VoiceChatSidebar = memo(() => {
       defaultWidth={DEFAULT_WIDTH}
       edge="left"
       isOpen={isOpen}
-      className="hidden lg:flex"
+      className={`revo-call-chat shrink-0 ${isOpen ? 'revo-call-chat-open' : ''}`}
     >
       <div className="flex flex-col h-full w-full">
         <div className="flex-1 flex flex-col overflow-hidden">

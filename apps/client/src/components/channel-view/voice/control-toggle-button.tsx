@@ -19,6 +19,7 @@ type TControlToggleButtonProps = {
 
   onClick: () => void;
   disabled?: boolean;
+  enabledText?: string;
 };
 
 const ControlToggleButton = memo(
@@ -31,17 +32,20 @@ const ControlToggleButton = memo(
     enabledClassName,
     disabledClassName,
     onClick,
-    disabled
+    disabled,
+    enabledText
   }: TControlToggleButtonProps) => {
     const label = enabled ? enabledLabel : disabledLabel;
+    const showText = enabled && Boolean(enabledText);
 
     return (
       <Tooltip content={label}>
         <Button
           variant="ghost"
-          size="icon"
+          size={showText ? 'default' : 'icon'}
           className={cn(
-            'rounded size-8 transition-all duration-200',
+            'rounded-lg h-11 bg-muted transition-colors duration-100',
+            showText ? 'gap-2 px-4 text-sm font-semibold' : 'w-11',
             enabled
               ? enabledClassName
               : (disabledClassName ?? 'hover:bg-muted/60'),
@@ -50,12 +54,14 @@ const ControlToggleButton = memo(
           onClick={onClick}
           disabled={disabled}
           aria-label={label}
+          aria-pressed={enabled}
         >
           {enabled ? (
             <EnabledIcon className="size-4" />
           ) : (
             <DisabledIcon className="size-4" />
           )}
+          {showText && <span>{enabledText}</span>}
         </Button>
       </Tooltip>
     );

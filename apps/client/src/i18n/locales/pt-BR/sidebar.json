@@ -84,5 +84,13 @@
   "failedLoadThreads": "Falha ao carregar os tópicos",
   "loadMoreThreads": "Carregar mais",
   "closeConversation": "Fechar conversa",
-  "couldNotCloseDM": "Não foi possível fechar a mensagem direta"
+  "couldNotCloseDM": "Não foi possível fechar a mensagem direta",
+  "youAreSharing": "Você está transmitindo sua tela",
+  "stopSharingShort": "Parar",
+  "stopSharingLong": "Parar transmissão",
+  "cameraShort": "Câmera",
+  "screenShort": "Tela",
+  "leaveCall": "Sair da chamada",
+  "leaveWhileSharingTitle": "Sair da chamada?",
+  "leaveWhileSharingMsg": "Você está transmitindo sua tela. Sair da chamada também encerra a transmissão. Para parar só a transmissão, use o botão Parar transmissão."
 }

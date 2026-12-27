@@ -16,6 +16,35 @@ type TUseVoiceHotkeysParams = {
 
 const MAX_RECONCILE_ATTEMPTS = 4;
 
+let pttAudioCtx: AudioContext | null = null;
+const playPttTone = (open: boolean) => {
+  try {
+    const AudioCtx =
+      window.AudioContext ||
+      (window as unknown as { webkitAudioContext: typeof AudioContext })
+        .webkitAudioContext;
+    if (!pttAudioCtx) {
+      pttAudioCtx = new AudioCtx();
+    }
+    if (pttAudioCtx.state === 'suspended') {
+      void pttAudioCtx.resume();
+    }
+    const now = pttAudioCtx.currentTime;
+    const osc = pttAudioCtx.createOscillator();
+    const gain = pttAudioCtx.createGain();
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime(open ? 660 : 440, now);
+    gain.gain.setValueAtTime(0.05, now);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.065);
+    osc.connect(gain);
+    gain.connect(pttAudioCtx.destination);
+    osc.start(now);
+    osc.stop(now + 0.07);
+  } catch {
+    // ignore audio feedback errors
+  }
+};
+
 const useVoiceHotkeys = ({
   toggleMic,
   toggleSound
@@ -27,6 +56,7 @@ const useVoiceHotkeys = ({
   const toggleMicRef = useRef(toggleMic);
   const wantMicMutedRef = useRef(true);
   const isReconcilingRef = useRef(false);
+  const prevPushToTalkRef = useRef(isPushToTalk);
 
   toggleMicRef.current = toggleMic;
 
@@ -63,26 +93,30 @@ const useVoiceHotkeys = ({
     }
   }, []);
 
-  // push to talk keeps the mic closed unless the key is held
+  // push to talk keeps the mic closed unless the key is held;
+  // when leaving push to talk mode, unmute so the user is never stuck muted
   useEffect(() => {
-    if (!isPushToTalk || !currentVoiceChannelId) {
+    const wasPtt = prevPushToTalkRef.current;
+    prevPushToTalkRef.current = isPushToTalk;
+
+    if (!currentVoiceChannelId) {
       return;
     }
 
-    wantMicMutedRef.current = true;
-    reconcileMic();
+    if (isPushToTalk) {
+      wantMicMutedRef.current = true;
+      void reconcileMic();
+    } else if (wasPtt) {
+      wantMicMutedRef.current = false;
+      void reconcileMic();
+    }
   }, [isPushToTalk, currentVoiceChannelId, reconcileMic]);
 
   const handleToggleMic = useCallback(() => {
-    // push to talk owns the mic, a toggle would fight it
-    if (isPushToTalk) {
-      hotkeysLogger.info('toggle mic ignored, push to talk is on');
-
-      return;
-    }
-
-    toggleMic();
-  }, [isPushToTalk, toggleMic]);
+    const { micMuted } = ownVoiceStateSelector(store.getState());
+    wantMicMutedRef.current = !micMuted;
+    void toggleMic();
+  }, [toggleMic]);
 
   const handleToggleSound = useCallback(() => {
     toggleSound();
@@ -90,10 +124,15 @@ const useVoiceHotkeys = ({
 
   const handlePushToTalk = useCallback(
     (phase: THotkeyPhase) => {
-      wantMicMutedRef.current = phase === 'up';
-      reconcileMic();
+      if (!currentVoiceChannelId) return;
+      const shouldMute = phase === 'up';
+      if (wantMicMutedRef.current !== shouldMute) {
+        playPttTone(!shouldMute);
+      }
+      wantMicMutedRef.current = shouldMute;
+      void reconcileMic();
     },
-    [reconcileMic]
+    [currentVoiceChannelId, reconcileMic]
   );
 
   useHotkeyAction(

@@ -84,5 +84,13 @@
   "failedLoadThreads": "No se pudieron cargar los hilos",
   "loadMoreThreads": "Cargar más",
   "closeConversation": "Cerrar conversación",
-  "couldNotCloseDM": "No se pudo cerrar el mensaje directo"
+  "couldNotCloseDM": "No se pudo cerrar el mensaje directo",
+  "youAreSharing": "Estás compartiendo tu pantalla",
+  "stopSharingShort": "Detener",
+  "stopSharingLong": "Dejar de compartir",
+  "cameraShort": "Cámara",
+  "screenShort": "Pantalla",
+  "leaveCall": "Salir de la llamada",
+  "leaveWhileSharingTitle": "¿Salir de la llamada?",
+  "leaveWhileSharingMsg": "Estás compartiendo tu pantalla. Salir de la llamada también detiene la transmisión. Para detener solo la transmisión, usa el botón Dejar de compartir."
 }

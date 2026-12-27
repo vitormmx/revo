@@ -38,10 +38,12 @@ const VoiceButtons = memo(({ currentVoiceChannelId }: TVoiceButtonsProps) => {
   }, [currentVoiceChannelId]);
 
   return (
-    <>
+    <div className="revo-voice-tools flex items-center gap-1">
       <VoiceOptionsController />
       <VolumeController channelId={currentVoiceChannelId} />
       <Button
+        aria-label={isVoiceChatOpen ? t('closeVoiceChat') : t('openVoiceChat')}
+        aria-pressed={isVoiceChatOpen}
         variant="ghost"
         size="sm"
         onClick={handleToggleVoiceChat}
@@ -66,7 +68,7 @@ const VoiceButtons = memo(({ currentVoiceChannelId }: TVoiceButtonsProps) => {
           </div>
         </Tooltip>
       </Button>
-    </>
+    </div>
   );
 });
 

@@ -1,0 +1,538 @@
+/* CS2 references: native surfaces, amber competition accents, violet navigation.
+   Scoped to the Hub; no voice provider or global shell layout changes. */
+.revo-cs2-hub[data-slot='dialog-content'] {
+  position: fixed;
+  inset: 0 0 0 64px;
+  transform: none;
+  translate: none;
+  width: auto;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  padding: 0;
+  border: 0;
+  border-left: 1px solid #262331;
+  border-radius: 0;
+  background: #15141d;
+  color: #f5f2ff;
+  font-family: 'Instrument Sans', sans-serif;
+  animation: none;
+  transition: none;
+}
+.revo-cs2-hub button,
+.revo-cs2-hub select,
+.revo-cs2-hub input {
+  transition:
+    background-color 100ms ease-out,
+    border-color 100ms ease-out;
+}
+.revo-cs2-hub button:focus-visible,
+.revo-cs2-hub select:focus-visible,
+.revo-cs2-hub input:focus-visible {
+  outline: 2px solid #c4b5fd;
+  outline-offset: 3px;
+}
+.revo-cs2-hub button:disabled {
+  cursor: not-allowed;
+}
+.revo-hub-header {
+  min-height: 64px;
+  padding: 12px 24px;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  flex-wrap: wrap;
+  background: #1b1a24;
+  border-bottom: 1px solid #262331;
+  flex-shrink: 0;
+}
+.revo-hub-heading {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.revo-hub-heading > svg {
+  color: #f59e0b;
+  flex-shrink: 0;
+}
+.revo-hub-heading h2 {
+  font-family: Alatsi, sans-serif;
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 26px;
+}
+.revo-hub-heading p {
+  font-size: 12px;
+  color: #a7a3b7;
+  max-width: 320px;
+}
+.revo-hub-modes {
+  display: flex;
+  padding: 4px;
+  border: 1px solid #332e3d;
+  border-radius: 8px;
+  background: #15141d;
+}
+.revo-hub-modes button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px 12px;
+  border-radius: 6px;
+  color: #a7a3b7;
+  font-size: 12px;
+  font-weight: 600;
+}
+.revo-hub-modes button[aria-pressed='true'] {
+  background: #f59e0b;
+  color: #2a1700;
+}
+.revo-hub-modes button:not([aria-pressed='true']):hover {
+  background: #25222f;
+  color: #f5f2ff;
+}
+.revo-hub-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+}
+.revo-hub-actions button,
+.revo-hub-state button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px 12px;
+  background: #25222f;
+  border: 1px solid #332e3d;
+  border-radius: 8px;
+  font-size: 12px;
+}
+.revo-hub-actions button:hover {
+  background: #2e2a3b;
+}
+.revo-hub-feedback {
+  padding: 10px 24px;
+  font-size: 13px;
+  background: #25222f;
+  border-bottom: 1px solid #332e3d;
+  flex-shrink: 0;
+}
+.revo-hub-state {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 16px;
+  text-align: center;
+  padding: 24px;
+  color: #a7a3b7;
+}
+.revo-hub-tabs {
+  padding: 0 24px;
+  min-height: 52px;
+  background: #1b1a24;
+  border-color: #262331;
+  gap: 8px;
+}
+.revo-hub-tabs > div:first-child > button {
+  border-radius: 0;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  min-height: 48px;
+  padding: 10px 12px;
+  background: none;
+  box-shadow: none;
+  color: #a7a3b7;
+  font-size: 12px;
+}
+.revo-hub-tabs > div:first-child > button[aria-pressed='true'] {
+  border-bottom-color: #f59e0b;
+  color: #f59e0b;
+}
+.revo-pickem-canvas {
+  padding: 24px;
+}
+.revo-swiss-board {
+  background: #1b1a24;
+  border: 1px solid #332e3d;
+  border-radius: 12px;
+  padding: 16px;
+}
+.revo-swiss-teams {
+  width: 144px;
+}
+.revo-swiss-tree {
+  min-width: 0;
+  align-items: center;
+}
+.revo-swiss-tree > div {
+  min-width: 0;
+}
+.revo-challenges {
+  background: #1b1a24;
+  max-height: 60dvh;
+}
+.revo-fantasy-layout {
+  display: grid;
+  grid-template-columns: minmax(320px, 5fr) minmax(0, 7fr);
+  gap: 24px;
+  padding: 24px;
+  align-content: start;
+  align-items: start;
+}
+.revo-fantasy-budget {
+  grid-column: 1 / -1;
+  border-radius: 12px;
+  background: #1b1a24;
+  box-shadow: none;
+}
+.revo-fantasy-roster {
+  padding: 16px;
+  border: 1px solid #332e3d;
+  border-radius: 12px;
+  background: #1b1a24;
+}
+.revo-fantasy-roster > div:first-child {
+  align-items: flex-start;
+  flex-direction: column;
+  gap: 8px;
+  padding: 0 0 12px;
+  margin-bottom: 12px;
+  border-bottom: 1px solid #262331;
+}
+.revo-roster-list > div {
+  min-height: 86px;
+  padding: 12px;
+  border-radius: 8px;
+  box-shadow: none;
+}
+.revo-roster-list > div[class*='border-dashed'] {
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.revo-roster-list > div[class*='border-dashed'] > div:first-child {
+  width: 28px;
+  height: 28px;
+}
+.revo-roster-list > div > div:last-child {
+  padding-top: 8px;
+}
+.revo-fantasy-market {
+  min-width: 0;
+  background: #1b1a24;
+  border-radius: 12px;
+}
+.revo-market-title {
+  padding: 16px 16px 0;
+  font-size: 16px;
+  font-weight: 600;
+}
+.revo-market-list {
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  max-height: 620px;
+  overflow-y: auto;
+}
+.revo-market-list > div {
+  border: 0;
+  border-bottom: 1px solid #262331;
+  border-radius: 0;
+  padding: 12px 16px;
+  min-height: 64px;
+}
+.revo-market-list > div:last-child {
+  border-bottom: 0;
+}
+.revo-market-list button {
+  min-height: 32px;
+}
+@media (max-width: 1100px) {
+  .revo-hub-header {
+    gap: 12px;
+  }
+  .revo-hub-modes {
+    order: 3;
+  }
+  .revo-fantasy-layout {
+    gap: 16px;
+    padding: 16px;
+    grid-template-columns: minmax(280px, 5fr) minmax(0, 7fr);
+  }
+}
+@media (max-width: 767px) {
+  .revo-cs2-hub[data-slot='dialog-content'] {
+    left: 0;
+    padding-top: env(safe-area-inset-top);
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  .revo-hub-header {
+    padding: 12px 16px;
+    gap: 12px;
+  }
+  .revo-hub-heading {
+    flex: 1;
+    min-width: 0;
+  }
+  .revo-hub-heading p {
+    font-size: 11px;
+  }
+  .revo-hub-actions {
+    margin-left: 0;
+  }
+  .revo-hub-actions button {
+    min-height: 44px;
+  }
+  .revo-hub-actions button[aria-label='Voltar ao chat'] span {
+    display: none;
+  }
+  .revo-hub-modes {
+    width: 100%;
+  }
+  .revo-hub-modes button {
+    flex: 1;
+    min-height: 40px;
+    padding: 8px;
+  }
+  .revo-hub-modes button span {
+    display: none;
+  }
+  .revo-hub-tabs {
+    padding: 0 12px 8px;
+  }
+  .revo-hub-tabs > div:first-child {
+    flex-wrap: nowrap;
+    width: 100%;
+    overflow-x: auto;
+    gap: 4px;
+  }
+  .revo-hub-tabs > div:first-child > button {
+    flex-shrink: 0;
+    font-size: 11px;
+  }
+  .revo-hub-tabs button {
+    min-height: 40px;
+  }
+  .revo-redondo-body {
+    overflow-y: auto;
+  }
+  .revo-challenges {
+    max-height: 240px;
+    flex-shrink: 0;
+  }
+  .revo-pickem-canvas {
+    padding: 12px;
+    min-height: 240px;
+  }
+  .revo-fantasy-layout {
+    display: flex;
+    flex-direction: column;
+    padding: 12px;
+    gap: 16px;
+  }
+  .revo-fantasy-layout > div {
+    width: 100%;
+    flex-shrink: 0;
+  }
+  .revo-fantasy-budget > div:first-child > div:first-child > div {
+    flex-wrap: wrap;
+  }
+  .revo-fantasy-budget button {
+    min-height: 44px;
+  }
+  .revo-market-list {
+    max-height: none;
+  }
+  .revo-market-list > div {
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 12px;
+  }
+  .revo-market-list button {
+    min-height: 44px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .revo-cs2-hub *,
+  .revo-cs2-hub *::before,
+  .revo-cs2-hub *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+.revo-market-list {
+  display: block;
+  overflow: auto;
+}
+.revo-market-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+  text-align: left;
+}
+.revo-market-table th {
+  background: #25222f;
+  color: #a7a3b7;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 10px 12px;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.revo-market-table td {
+  padding: 12px;
+  border-bottom: 1px solid #262331;
+  background: #15141d;
+}
+.revo-market-table tr[data-picked] td {
+  background: #18251f;
+}
+.revo-market-player {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+}
+.revo-market-detail {
+  display: block;
+  font-size: 11px;
+  color: #a7a3b7;
+  margin-top: 4px;
+  white-space: nowrap;
+}
+.revo-market-table button {
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.revo-market-add {
+  background: #6d3bd7;
+  color: white;
+}
+.revo-market-add:hover {
+  background: #8b5cf6;
+}
+.revo-market-remove {
+  background: #410004;
+  color: #ffdad7;
+}
+.revo-market-table button:disabled {
+  background: #25222f;
+  color: #a7a3b7;
+}
+.revo-hub-ranking {
+  width: 240px;
+  flex-shrink: 0;
+  padding: 16px;
+  margin: 24px 24px 24px 0;
+  border: 1px solid #332e3d;
+  border-radius: 12px;
+  background: #1b1a24;
+  overflow: auto;
+  align-self: flex-start;
+  max-height: calc(100% - 48px);
+}
+.revo-hub-ranking-heading {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #262331;
+  margin-bottom: 12px;
+}
+.revo-hub-ranking-heading h2 {
+  font-size: 14px;
+  font-weight: 600;
+}
+.revo-hub-ranking-heading span {
+  font-size: 11px;
+  color: #f59e0b;
+}
+.revo-hub-ranking p {
+  font-size: 12px;
+  color: #a7a3b7;
+  line-height: 20px;
+}
+.revo-hub-ranking button {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  margin-top: 8px;
+  padding: 8px;
+  border: 1px solid #332e3d;
+  border-radius: 8px;
+  background: #15141d;
+  font-size: 11px;
+}
+.revo-hub-ranking button strong {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  flex: 1;
+  text-align: left;
+}
+.revo-hub-ranking button[data-own] {
+  border-color: #8b5cf6;
+}
+.revo-hub-ranking .revo-hub-full-ranking {
+  justify-content: center;
+  color: #c4b5fd;
+  margin-top: 16px;
+}
+@media (max-width: 1199px) {
+  .revo-hub-ranking {
+    display: none;
+  }
+}
+@media (max-width: 767px) {
+  .revo-market-table {
+    min-width: 500px;
+  }
+  .revo-market-table button {
+    min-height: 44px;
+  }
+}
+
+/* Reference-aligned roster and market; saved lineups and scoring stay unchanged. */
+.revo-fantasy-roster { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.revo-fantasy-roster > .revo-fantasy-budget { padding: 0 0 12px; margin: 0; border: 0; border-bottom: 1px solid #262331; border-radius: 0; background: none; }
+.revo-fantasy-budget > div, .revo-fantasy-budget > div > div, .revo-fantasy-budget > div > div > div { flex-wrap: wrap; min-width: 0; }
+.revo-fantasy-roster .revo-roster-player { display: flex; flex-direction: row; align-items: center; gap: 10px; min-height: 76px; background: #15141d; border: 1px solid #332e3d; padding: 12px; }
+.revo-fantasy-roster .revo-roster-player[data-captain] { border-color: #f59e0b; background: #25222f; }
+.revo-captain { flex-shrink: 0; display: flex; align-items: center; gap: 4px; padding: 6px; border: 1px solid #332e3d; border-radius: 6px; font-size: 11px; color: #a7a3b7; background: #25222f; }
+.revo-captain[aria-pressed='true'] { background: #f59e0b; border-color: #f59e0b; color: #2a1700; }
+.revo-roster-player-info { flex: 1; min-width: 0; }
+.revo-roster-player-info > div { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.revo-roster-player-info strong { font-size: 14px; font-weight: 600; }
+.revo-roster-player-info span { font-size: 11px; color: #a7a3b7; }
+.revo-roster-player-info p { font-family: 'Red Hat Mono', monospace; font-size: 11px; color: #a7a3b7; margin-top: 4px; }
+.revo-roster-player[data-captain] p { color: #f59e0b; }
+.revo-roster-remove { flex-shrink: 0; display: grid; place-items: center; width: 32px; height: 32px; color: #a7a3b7; border-radius: 6px; }
+.revo-roster-remove:hover { background: #410004; color: #ffdad7; }
+.revo-roster-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding-top: 12px; border-top: 1px solid #262331; }
+.revo-roster-actions > button { display: flex; align-items: center; justify-content: center; gap: 6px; font-size: 12px; border-radius: 8px; min-height: 40px; }
+.revo-roster-actions > button:last-child { flex: 1; text-transform: none; letter-spacing: normal; box-shadow: none; }
+.revo-market-role { color: #c4b5fd; }
+.revo-market-table td { padding: 12px 10px; }
+.revo-market-table th { padding: 10px; }
+.revo-market-table td:last-child, .revo-market-table th:last-child { text-align: right; }
+.revo-market-player { font-size: 14px; }
+@media (max-width: 1100px) { .revo-fantasy-layout { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 767px) {
+ .revo-roster-player-info > div { flex-direction: column; align-items: flex-start; gap: 2px; }
+ .revo-roster-remove, .revo-captain, .revo-roster-actions > button { min-height: 44px; }
+ .revo-market-table { min-width: 620px; }
+}

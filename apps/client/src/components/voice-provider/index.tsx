@@ -1,3 +1,5 @@
+import { captureSelectedApp, selectScreenAudio } from '@/helpers/screen-audio-source';
+import { toast } from 'sonner';
 import { useCurrentVoiceChannelId } from '@/features/server/channels/hooks';
 import { useWebRtcSimulcastEnabled } from '@/features/server/hooks';
 import { SoundType } from '@/features/server/types';
@@ -24,7 +26,6 @@ import { playSound } from '@/helpers/sounds';
 
 import { voiceLogger } from '@/helpers/browser-logger';
 import {
-  getDesktopSystemAudioTrack,
   stopDesktopSystemAudio
 } from '@/helpers/desktop-system-audio';
 import {
@@ -873,6 +874,50 @@ const VoiceProvider = memo(({ children }: TVoiceProviderProps) => {
     devices.noiseGateThresholdDb
   ]);
 
+  const micConfigKeyRef = useRef<string | null>(null);
+
+  useEffect(() => {
+    const nextKey = [
+      devices.microphoneId ?? '',
+      devices.noiseSuppression ?? '',
+      String(devices.autoGainControl ?? ''),
+      String(devices.echoCancellation ?? '')
+    ].join('|');
+
+    if (micConfigKeyRef.current === null) {
+      micConfigKeyRef.current = nextKey;
+      return;
+    }
+
+    if (micConfigKeyRef.current === nextKey) return;
+    micConfigKeyRef.current = nextKey;
+
+    if (
+      connectionStatus !== ConnectionStatus.CONNECTED ||
+      !producerTransport.current
+    ) {
+      return;
+    }
+
+    voiceLogger.info('mic: device/processing changed while connected, restarting mic');
+    try {
+      localAudioProducer.current?.close();
+      localAudioProducer.current = undefined;
+    } catch {
+      // ignore
+    }
+    void startMicStream();
+  }, [
+    connectionStatus,
+    devices.microphoneId,
+    devices.noiseSuppression,
+    devices.autoGainControl,
+    devices.echoCancellation,
+    producerTransport,
+    localAudioProducer,
+    startMicStream
+  ]);
+
   const startWebcamStream = useCallback(async () => {
     try {
       voiceLogger.info('webcam: starting');
@@ -1098,10 +1143,16 @@ const VoiceProvider = memo(({ children }: TVoiceProviderProps) => {
 
   const startScreenShareStream = useCallback(
     async (options?: TScreenShareOptions) => {
+      let displayStream: MediaStream | undefined;
       try {
         voiceLogger.info('screen: starting', options);
         const screenSettings = options?.settings ?? devices;
-        const wantsSystemAudio = options?.systemAudio ?? true;
+        const desktop = (window as Window & { __revoDesktop?: {
+          listAudioSources?: () => Promise<Array<{ id: string; title: string; windowId?: string }>>;
+          captureSystemAudio?: (video: MediaStreamTrack) => Promise<MediaStreamTrack>;
+        } }).__revoDesktop;
+        const automaticDesktopAudio = !!desktop?.captureSystemAudio;
+        const wantsSystemAudio = options?.systemAudio !== false;
         const canRestrictOwnAudio = getRestrictOwnAudioSupport();
         const canSuppressLocalAudioPlayback =
           getSuppressLocalAudioPlaybackSupport();
@@ -1113,7 +1164,7 @@ const VoiceProvider = memo(({ children }: TVoiceProviderProps) => {
             // @ts-expect-error - display capture only, not in MediaTrackConstraints
             cursor: screenSettings.screenCursor
           },
-          audio: wantsSystemAudio && {
+          audio: !automaticDesktopAudio && wantsSystemAudio && {
             echoCancellation: false,
             noiseSuppression: false,
             autoGainControl: false,
@@ -1136,12 +1187,65 @@ const VoiceProvider = memo(({ children }: TVoiceProviderProps) => {
         const stream = await navigator.mediaDevices.getDisplayMedia(
           displayMediaConstraints
         );
+        displayStream = stream;
 
-        if (wantsSystemAudio && stream.getAudioTracks().length === 0) {
-          const systemAudioTrack = await getDesktopSystemAudioTrack();
+        if (automaticDesktopAudio && desktop && wantsSystemAudio) {
+          const video = stream.getVideoTracks()[0];
+          let capturedTrack: MediaStreamTrack | null = null;
+          try {
+            const surface = video.getSettings().displaySurface;
+            if (surface === 'window') {
+              const label = video.label.trim().toLocaleLowerCase();
+              const items = (await desktop.listAudioSources?.()) ?? [];
+              const windowId = /^window:(\d+):\d+$/.exec(label)?.[1];
+              const pidItems = items.filter((item) =>
+                item.id.startsWith('pid:')
+              );
 
-          if (systemAudioTrack) {
-            stream.addTrack(systemAudioTrack);
+              let matchedId: string | undefined;
+              if (windowId) {
+                matchedId = pidItems.find(
+                  (item) => item.windowId === windowId
+                )?.id;
+              }
+              if (!matchedId && label) {
+                matchedId =
+                  pidItems.find(
+                    (item) => item.title.trim().toLocaleLowerCase() === label
+                  )?.id ??
+                  pidItems.find((item) => {
+                    const t = item.title.trim().toLocaleLowerCase();
+                    return t.length > 2 && (label.includes(t) || t.includes(label));
+                  })?.id;
+              }
+
+              if (matchedId) {
+                try {
+                  await selectScreenAudio(matchedId);
+                  capturedTrack = await captureSelectedApp(matchedId, video);
+                } catch (appErr) {
+                  voiceLogger.warn(
+                    'screen audio: per-app capture failed, falling back to system audio',
+                    { matchedId, error: getErrorMessage(appErr) }
+                  );
+                }
+              }
+            }
+
+            if (!capturedTrack && desktop.captureSystemAudio) {
+              capturedTrack = await desktop.captureSystemAudio(video);
+            }
+
+            if (capturedTrack) {
+              stream.addTrack(capturedTrack);
+            }
+          } catch (error) {
+            voiceLogger.warn('screen audio: capture failed', {
+              error: getErrorMessage(error)
+            });
+            toast.warning(
+              'Não foi possível capturar o áudio. A transmissão continuará apenas com vídeo.'
+            );
           }
         }
 
@@ -1357,6 +1461,7 @@ const VoiceProvider = memo(({ children }: TVoiceProviderProps) => {
           throw new Error('No video track obtained for screen share');
         }
       } catch (error) {
+        displayStream?.getTracks().forEach((track) => track.stop());
         stopDesktopSystemAudio();
 
         localScreenShareAudioProducer.current?.close();

@@ -6,6 +6,7 @@ import {
   useHideOwnScreenShare,
   useVoiceChannelExternalStreamsList
 } from '@/features/server/voice/hooks';
+import { Headphones } from 'lucide-react';
 import { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { getActiveWatchPartySession } from '../text/watch-party-parser';
 import { ControlsBar } from './controls-bar';
@@ -17,6 +18,7 @@ import {
 } from './hooks/use-pin-card-controller';
 import { ScreenShareCard } from './screen-share-card';
 import { VoiceGrid } from './voice-grid';
+import { VoiceHeader } from './voice-header';
 import { VoiceUserCard } from './voice-user-card';
 
 type TChannelProps = {
@@ -255,26 +257,25 @@ const VoiceChannel = memo(({ channelId }: TChannelProps) => {
     isAnyCardPinned
   ]);
 
-  if (voiceUsers.length === 0) {
-    return (
-      <div className="flex-1 flex items-center justify-center">
-        <div className="text-center">
-          <p className="text-muted-foreground text-lg mb-2">
-            No one in the voice channel
-          </p>
-          <p className="text-muted-foreground text-sm">
-            Join the voice channel to start a meeting
+  return (
+    <div className="revo-voice-stage flex flex-col size-full min-h-0 relative bg-background overflow-hidden group/voice-stage">
+      <VoiceHeader channelId={channelId} />
+      {cards.length > 0 ? (
+        <VoiceGrid pinnedCardIds={pinnedCards.map((c) => c.id)}>
+          {cards}
+        </VoiceGrid>
+      ) : (
+        <div className="flex min-h-0 flex-1 flex-col items-center justify-center gap-3 p-6 text-center">
+          <div className="grid size-16 place-items-center rounded-2xl border border-[var(--revo-line-strong)] bg-card text-[var(--revo-accent-soft)]">
+            <Headphones className="size-7" />
+          </div>
+          <h2 className="text-2xl">O squad começa aqui</h2>
+          <p className="max-w-sm text-sm text-muted-foreground">
+            Os participantes e as transmissões deste canal aparecem aqui quando
+            a chamada começa.
           </p>
         </div>
-      </div>
-    );
-  }
-
-  return (
-    <div className="flex flex-col size-full relative bg-background overflow-hidden group/voice-stage">
-      <VoiceGrid pinnedCardIds={pinnedCards.map((c) => c.id)}>
-        {cards}
-      </VoiceGrid>
+      )}
       <ControlsBar channelId={channelId} />
     </div>
   );

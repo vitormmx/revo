@@ -109,15 +109,17 @@ const VoiceUserCard = memo(
     return (
       <UserContextMenu userId={userId}>
         <div
+          data-speaking={isActivelySpeaking}
+          data-video={hasVideoStream}
           className={cn(
-            'relative size-full rounded',
+            'revo-voice-user relative size-full rounded-xl',
             isActivelySpeaking && speakingEffectClass,
             className
           )}
         >
           <div
             className={cn(
-              'relative bg-card rounded overflow-hidden group/voice-user-card',
+              'relative bg-card rounded-xl overflow-hidden group/voice-user-card',
               'flex items-center justify-center',
               'size-full',
               'border border-border'
@@ -158,8 +160,8 @@ const VoiceUserCard = memo(
                   isPinned
                     ? 'w-16 h-16 md:w-20 md:h-20 lg:w-32 lg:h-32'
                     : isCompact
-                      ? 'w-10 h-10 md:w-12 md:h-12 lg:w-14 lg:h-14'
-                      : 'w-12 h-12 md:w-16 md:h-16 lg:w-24 lg:h-24'
+                      ? 'size-16'
+                      : 'size-16 md:size-20'
                 )}
                 showStatusBadge={false}
               />
@@ -183,7 +185,7 @@ const VoiceUserCard = memo(
               className={cn(
                 'absolute top-0 right-0 z-10 justify-end',
                 density.inset,
-                'hidden group-hover/voice-user-card:flex',
+                'flex',
                 'has-[[data-state=open]]:flex'
               )}
             >
@@ -232,18 +234,13 @@ const VoiceUserCard = memo(
 
             <div
               className={cn(
-                'absolute bottom-0 left-0 right-0 flex',
+                'revo-voice-user-label absolute bottom-0 left-0 right-0 flex justify-center',
                 density.inset
               )}
             >
               <div
                 className={cn(
-                  cardBadgeClass(isCompact),
-                  !voiceUser.state.micMuted &&
-                    !voiceUser.state.soundMuted &&
-                    !voiceUser.state.webcamEnabled &&
-                    !voiceUser.state.sharingScreen &&
-                    'hidden group-hover/voice-stage:inline-flex'
+                  cardBadgeClass(isCompact)
                 )}
               >
                 {voiceUser.state.micMuted && !voiceUser.state.soundMuted && (
@@ -273,7 +270,7 @@ const VoiceUserCard = memo(
                 )}
                 <p
                   className={cn(
-                    'hidden group-hover/voice-stage:block truncate leading-none',
+                    'block truncate leading-none font-semibold',
                     density.label
                   )}
                   style={roleColor ? { color: roleColor } : undefined}

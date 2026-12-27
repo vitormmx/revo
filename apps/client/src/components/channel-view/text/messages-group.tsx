@@ -57,7 +57,7 @@ const MessagesGroup = memo(
       group.length === 1 && !!firstMessage.replyToMessageId;
 
     const groupContent = (
-      <div className="flex min-w-0 max-w-dvw gap-1 pl-2 pt-2 pr-2">
+      <div className="revo-message-group flex min-w-0 gap-3">
         <MessageAuthorAvatar
           userId={firstMessage.userId}
           pluginId={firstMessage.pluginId}
@@ -65,7 +65,7 @@ const MessagesGroup = memo(
           showUserPopover
         />
         <div className="flex min-w-0 flex-col w-full">
-          <div className="flex gap-2 items-baseline pl-1 select-none">
+          <div className="revo-message-meta flex flex-wrap gap-x-2 items-baseline select-none text-sm font-semibold">
             {isPluginMessage || firstMessage.userId === null ? (
               <span
                 className={cn(
@@ -102,7 +102,7 @@ const MessagesGroup = memo(
             <RelativeTime date={date}>
               {(relativeTime) => (
                 <span
-                  className="text-primary/60 text-xs"
+                  className="revo-message-time text-muted-foreground text-[11px] font-medium"
                   title={format(date, 'PPpp')}
                 >
                   {relativeTime}

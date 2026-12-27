@@ -119,7 +119,8 @@ const Voice = memo(
           onDragOver={handleDragOver}
           onDragLeave={handleDragLeave}
           onDrop={handleDrop}
-          className={cn(props.className, {
+          className={cn('revo-voice-channel', props.className, {
+            'revo-voice-connected': isOwnChannel,
             'text-blue-500':
               someoneIsSharingScreen && (isOwnChannel || isSelected),
             'text-green-500':
@@ -193,7 +194,7 @@ const Text = memo(({ channel, ...props }: TTextProps) => {
   return (
     <ItemWrapper {...props}>
       <Hash className="h-4 w-4" />
-      <span className={cn('flex-1', { 'opacity-50': isMuted })}>
+      <span className={cn('flex-1 truncate', { 'opacity-50': isMuted })}>
         {channel.name}
       </span>
       {hasTypingUsers && (
@@ -238,6 +239,8 @@ const ItemWrapper = memo(
       <div
         {...dragHandleProps}
         data-testid={TestId.CHANNEL_ITEM}
+        aria-disabled={disabled}
+        aria-current={isSelected ? 'page' : undefined}
         style={style}
         onDragOver={onDragOver}
         onDragLeave={onDragLeave}

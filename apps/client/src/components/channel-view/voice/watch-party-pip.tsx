@@ -15,10 +15,9 @@ type TSlotRect = {
   height: number;
 };
 
-const WatchPartyPiP = memo(() => {
-  const currentVoiceChannelId = useCurrentVoiceChannelId();
+const ActiveWatchPartyPiP = memo(({ currentVoiceChannelId }: { currentVoiceChannelId: number }) => {
   const selectedChannelId = useSelectedChannelId();
-  const { messages } = useConversationMessages(currentVoiceChannelId ?? 0);
+  const { messages } = useConversationMessages(currentVoiceChannelId);
   const [dismissedId, setDismissedId] = useState<number | null>(null);
   const [slotRect, setSlotRect] = useState<TSlotRect | null>(null);
 
@@ -124,6 +123,13 @@ const WatchPartyPiP = memo(() => {
       />
     </div>
   );
+});
+
+// No conversation request before a real voice channel exists. Navigation does not
+// remount the active player; only changing/leaving the voice channel resets it.
+const WatchPartyPiP = memo(() => {
+  const channelId = useCurrentVoiceChannelId();
+  return channelId ? <ActiveWatchPartyPiP key={channelId} currentVoiceChannelId={channelId} /> : null;
 });
 
 export { WatchPartyPiP };

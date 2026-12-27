@@ -151,7 +151,7 @@ const ChatInputDivider = ({
   return (
     <div
       onPointerDown={onPointerDown}
-      className="group relative h-0 shrink-0 overflow-visible cursor-row-resize select-none z-10"
+      className="revo-compose-divider group relative h-0 shrink-0 overflow-visible cursor-row-resize select-none z-10"
       role="separator"
       aria-orientation="horizontal"
       aria-label="Resize chat input"

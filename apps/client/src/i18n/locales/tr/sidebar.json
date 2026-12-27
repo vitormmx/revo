@@ -84,5 +84,13 @@
   "failedLoadThreads": "Konular yüklenemedi",
   "loadMoreThreads": "Daha fazla yükle",
   "closeConversation": "Konuşmayı kapat",
-  "couldNotCloseDM": "Doğrudan mesaj kapatılamadı"
+  "couldNotCloseDM": "Doğrudan mesaj kapatılamadı",
+  "youAreSharing": "Ekranınızı paylaşıyorsunuz",
+  "stopSharingShort": "Durdur",
+  "stopSharingLong": "Paylaşımı durdur",
+  "cameraShort": "Kamera",
+  "screenShort": "Ekran",
+  "leaveCall": "Aramadan ayrıl",
+  "leaveWhileSharingTitle": "Aramadan ayrılınsın mı?",
+  "leaveWhileSharingMsg": "Ekranınızı paylaşıyorsunuz. Aramadan ayrılmak paylaşımı da sonlandırır. Yalnızca paylaşımı durdurmak için Paylaşımı durdur düğmesini kullanın."
 }

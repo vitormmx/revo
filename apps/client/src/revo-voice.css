@@ -1,0 +1,51 @@
+/* Voice reference: Lobby Mirage. No player positioning or mounting changes. */
+.revo-voice-header { gap: 8px; }
+.revo-voice-header .revo-channel-title { min-width: 0; flex-shrink: 1; }
+.revo-call-status { display: inline-flex; flex-shrink: 0; align-items: center; gap: 6px; border-radius: 999px; padding: 3px 10px; font-size: 11px; line-height: 14px; background: #472a00; color: #ffeede; }
+.revo-call-status[data-connected=true] { background: #003915; color: #c5ffc9; }
+.revo-call-status > span:last-child { font-family: 'Red Hat Mono', monospace; font-size: 11px; }
+.revo-shell .revo-voice-connected[aria-current=page] { background: #003915; color: #c5ffc9; box-shadow: inset 0 0 0 1px #22c55e; }
+.revo-shell .revo-voice-connected[aria-current=page]::before { background: #22c55e; }
+.revo-shell .revo-voice-user > div { border-color: var(--revo-line-strong); }
+.revo-shell .revo-voice-user[data-speaking=true] > div { border-color: #22c55e; box-shadow: inset 0 0 0 1px #22c55e; }
+.revo-shell .revo-voice-user[data-speaking=true] [data-slot=avatar] { outline: 2px solid #22c55e; outline-offset: 2px; }
+.revo-voice-user-label { padding: 12px; }
+.revo-voice-user[data-video=false] .revo-voice-user-label > div { background: transparent; }
+.revo-participant-strip .revo-voice-user-label { padding: 10px 6px; }
+.revo-participant-strip .revo-voice-user-label > div { padding-inline: 4px; gap: 4px; }
+.revo-screen-share:not(:fullscreen) > video { top: 48px; height: calc(100% - 48px); }
+.revo-screen-title { height: 48px; align-items: center; padding: 8px 16px; padding-right: min(45%, 260px); background: var(--revo-surface); border-bottom: 1px solid var(--revo-line); }
+.revo-screen-title > div { background: transparent; padding: 0; gap: 8px; }
+.revo-live-badge { flex-shrink: 0; border-radius: 6px; background: #410004; color: #ffdad7; padding: 3px 6px; font-size: 11px; font-weight: 600; line-height: 14px; }
+.revo-screen-share > .justify-end { min-height: 48px; align-items: center; }
+.revo-voice-controls button { flex-shrink: 0; }
+.revo-voice-controls .border-r-2 { width: 1px; border-right-width: 1px; }
+.revo-voice-tools > button { height: 36px; min-width: 32px; padding: 6px; }
+.revo-call-chat { background: var(--revo-surface); min-height: 0; }
+.revo-call-chat .revo-context-header { height: 48px; padding-inline: 12px; }
+.revo-call-chat .revo-channel-title { font-size: 14px; }
+.revo-call-chat .revo-channel-topic { display: none; }
+.revo-call-chat .revo-message-group { padding-inline: 12px; gap: 8px; }
+.revo-call-chat .revo-message-group .msg-content:not(.emoji-only) { font-size: 12px; line-height: 16px; }
+.revo-call-chat .revo-message-group [data-slot=avatar] { width: 28px; height: 28px; }
+.revo-shell .revo-call-chat .revo-composer { margin: 8px 12px max(12px, env(safe-area-inset-bottom)); }
+.revo-call-chat .revo-compose-divider { margin-inline: 12px; }
+@media (max-width: 1279px) {
+  .revo-call-status { display: none; }
+  .revo-call-chat-open { position: absolute; z-index: 20; right: 0; top: 0; bottom: 0; max-width: 100%; box-shadow: -12px 0 40px #0005; }
+}
+@media (max-width: 767px) {
+  .revo-topbar:has(.revo-voice-tools) { position: relative; height: 100px; padding-bottom: 44px; }
+  .revo-voice-tools { position: absolute; inset: auto 0 0; height: 44px; justify-content: flex-end; border-top: 1px solid var(--revo-line); padding-inline: 8px; }
+  .revo-voice-tools > button { min-width: 44px; height: 44px; }
+  .revo-voice-controls { margin: 0 8px max(8px, env(safe-area-inset-bottom)); padding: 8px; gap: 8px; }
+  .revo-voice-control-group { gap: 4px; }
+  .revo-voice-controls .border-r-2 { display: none; }
+  .revo-voice-grid { padding: 8px; gap: 8px; }
+  .revo-participant-strip { padding-inline: 8px; gap: 8px; }
+  .revo-participant-strip > div { width: 132px; height: 152px; }
+  .revo-call-chat-open { width: 100% !important; }
+}
+@media (hover: none) {
+  .revo-voice-controls-autohide { opacity: 1; }
+}

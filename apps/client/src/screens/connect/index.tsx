@@ -1,3 +1,4 @@
+import { FuriaTribute } from '@/components/furia-tribute';
 import { LanguageSwitcher } from '@/components/language-switcher';
 import { PluginSlotRenderer } from '@/components/plugin-slot-renderer';
 import { RevoBrand } from '@/components/revo-brand';
@@ -189,6 +190,7 @@ const Connect = memo(() => {
           <span>{t('revoScreen')}</span>
           <span>{t('revoSquad')}</span>
         </div>
+        <FuriaTribute variant="hero" className="mt-8" />
       </div>
       <Card className="revo-connect-card w-full max-w-sm">
         <CardHeader>
@@ -312,7 +314,7 @@ const Connect = memo(() => {
         <>
           <a
             className="revo-download"
-            href="/downloads/REVO_0.1.5_x64-setup.exe"
+            href="/downloads/REVO_0.1.9_x64-setup.exe"
             download
           >
             {t('revoDownload')}

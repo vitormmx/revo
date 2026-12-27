@@ -6,6 +6,116 @@ import { applyAudioOutputDevice } from '@/helpers/audio-output';
 import { StreamKind } from '@sharkord/shared';
 import { useEffect, useMemo } from 'react';
 
+type TBoostPipeline = {
+  ctx: AudioContext;
+  source: MediaStreamAudioSourceNode;
+  gain: GainNode;
+  dest: MediaStreamAudioDestinationNode;
+  sourceStream: MediaStream;
+  keepAliveEl: HTMLAudioElement;
+};
+
+const boostPipelines = new WeakMap<HTMLAudioElement, TBoostPipeline>();
+
+const destroyBoostPipeline = (
+  audioEl: HTMLAudioElement,
+  pipeline: TBoostPipeline
+) => {
+  try {
+    pipeline.keepAliveEl.pause();
+    pipeline.keepAliveEl.srcObject = null;
+    pipeline.source.disconnect();
+    pipeline.gain.disconnect();
+    pipeline.ctx.close().catch(() => {});
+  } catch {
+    // ignore cleanup errors
+  }
+  boostPipelines.delete(audioEl);
+};
+
+const applyBoostedAudio = (
+  audioEl: HTMLAudioElement,
+  stream: MediaStream,
+  volumePercent: number,
+  muted: boolean,
+  playbackId?: string
+) => {
+  const safeVol = Number.isFinite(volumePercent)
+    ? Math.max(0, Math.min(300, volumePercent))
+    : 100;
+
+  if (safeVol <= 100) {
+    const existing = boostPipelines.get(audioEl);
+    if (existing) {
+      destroyBoostPipeline(audioEl, existing);
+    }
+
+    if (audioEl.srcObject !== stream) {
+      audioEl.srcObject = stream;
+      audioEl.play().catch(() => {});
+    }
+    audioEl.volume = safeVol / 100;
+  } else {
+    let pipeline = boostPipelines.get(audioEl);
+    if (!pipeline || pipeline.sourceStream !== stream) {
+      if (pipeline) {
+        destroyBoostPipeline(audioEl, pipeline);
+      }
+      try {
+        const AudioCtx =
+          window.AudioContext ||
+          (window as unknown as { webkitAudioContext: typeof AudioContext })
+            .webkitAudioContext;
+        const ctx = new AudioCtx();
+        // Chromium/WebView2 bug: remote WebRTC MediaStreams stop pumping audio
+        // into MediaStreamAudioSourceNode unless an <audio muted> element holds
+        // and plays the original stream.
+        const keepAliveEl = document.createElement('audio');
+        keepAliveEl.muted = true;
+        keepAliveEl.srcObject = stream;
+        keepAliveEl.play().catch(() => {});
+
+        const source = ctx.createMediaStreamSource(stream);
+        const gain = ctx.createGain();
+        const dest = ctx.createMediaStreamDestination();
+        source.connect(gain);
+        gain.connect(dest);
+        pipeline = {
+          ctx,
+          source,
+          gain,
+          dest,
+          sourceStream: stream,
+          keepAliveEl
+        };
+        boostPipelines.set(audioEl, pipeline);
+      } catch {
+        // Fallback if AudioContext fails
+        if (audioEl.srcObject !== stream) {
+          audioEl.srcObject = stream;
+          audioEl.play().catch(() => {});
+        }
+        audioEl.volume = 1;
+      }
+    }
+
+    if (pipeline) {
+      if (pipeline.ctx.state === 'suspended') {
+        pipeline.ctx.resume().catch(() => {});
+      }
+      pipeline.gain.gain.value = safeVol / 100;
+      if (audioEl.srcObject !== pipeline.dest.stream) {
+        audioEl.srcObject = pipeline.dest.stream;
+        audioEl.play().catch(() => {});
+      }
+      audioEl.volume = 1;
+    }
+  }
+
+  audioEl.muted = muted;
+  applyAudioOutputDevice(audioEl, playbackId);
+};
+
 const useVoiceRefs = (
   remoteId: number,
   externalStream?: { pluginId: string; streamKey: string }
@@ -93,14 +203,13 @@ const useVoiceRefs = (
   useEffect(() => {
     if (!audioStream || !audioRef.current) return;
 
-    if (audioRef.current.srcObject !== audioStream) {
-      audioRef.current.srcObject = audioStream;
-    }
-
-    audioRef.current.volume = userVolume / 100;
-    audioRef.current.muted = ownVoiceState.soundMuted;
-
-    applyAudioOutputDevice(audioRef.current, devices.playbackId);
+    applyBoostedAudio(
+      audioRef.current,
+      audioStream,
+      userVolume,
+      ownVoiceState.soundMuted,
+      devices.playbackId
+    );
   }, [
     audioStream,
     audioRef,
@@ -112,14 +221,13 @@ const useVoiceRefs = (
   useEffect(() => {
     if (!screenShareAudioStream || !screenShareAudioRef.current) return;
 
-    if (screenShareAudioRef.current.srcObject !== screenShareAudioStream) {
-      screenShareAudioRef.current.srcObject = screenShareAudioStream;
-    }
-
-    screenShareAudioRef.current.volume = userScreenVolume / 100;
-    screenShareAudioRef.current.muted = ownVoiceState.soundMuted;
-
-    applyAudioOutputDevice(screenShareAudioRef.current, devices.playbackId);
+    applyBoostedAudio(
+      screenShareAudioRef.current,
+      screenShareAudioStream,
+      userScreenVolume,
+      ownVoiceState.soundMuted,
+      devices.playbackId
+    );
   }, [
     screenShareAudioStream,
     screenShareAudioRef,
@@ -139,14 +247,13 @@ const useVoiceRefs = (
   useEffect(() => {
     if (!externalAudioStream || !externalAudioRef.current) return;
 
-    if (externalAudioRef.current.srcObject !== externalAudioStream) {
-      externalAudioRef.current.srcObject = externalAudioStream;
-    }
-
-    externalAudioRef.current.volume = externalVolume / 100;
-    externalAudioRef.current.muted = ownVoiceState.soundMuted;
-
-    applyAudioOutputDevice(externalAudioRef.current, devices.playbackId);
+    applyBoostedAudio(
+      externalAudioRef.current,
+      externalAudioStream,
+      externalVolume,
+      ownVoiceState.soundMuted,
+      devices.playbackId
+    );
   }, [
     externalAudioStream,
     externalAudioRef,

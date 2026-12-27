@@ -84,5 +84,13 @@
   "failedLoadThreads": "Impossible de charger les fils",
   "loadMoreThreads": "Charger plus",
   "closeConversation": "Fermer la conversation",
-  "couldNotCloseDM": "Impossible de fermer le message privé"
+  "couldNotCloseDM": "Impossible de fermer le message privé",
+  "youAreSharing": "Vous partagez votre écran",
+  "stopSharingShort": "Arrêter",
+  "stopSharingLong": "Arrêter le partage",
+  "cameraShort": "Caméra",
+  "screenShort": "Écran",
+  "leaveCall": "Quitter l'appel",
+  "leaveWhileSharingTitle": "Quitter l'appel ?",
+  "leaveWhileSharingMsg": "Vous partagez votre écran. Quitter l'appel arrête aussi le partage. Pour arrêter seulement le partage, utilisez le bouton Arrêter le partage."
 }

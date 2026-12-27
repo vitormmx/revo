@@ -160,5 +160,13 @@
   "formatItalic": "Курсив",
   "formatCode": "Код",
   "formatCodeBlock": "Блок кода",
-  "playVideo": "Воспроизвести видео"
+  "playVideo": "Воспроизвести видео",
+  "downloadFile": "Скачать",
+  "furiaChampion": "FURIA — чемпионы",
+  "furiaTribute": "Слава Профессору FalleN",
+  "furiaKicker": "Counter-Strike 2",
+  "furiaGoat": "Величайший в истории CS.",
+  "furiaPhotoCredit": "Фото: Liquipedia",
+  "furiaProfessor": "Профессор",
+  "furiaRoster": "Состав FURIA"
 }

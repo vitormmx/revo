@@ -69,6 +69,7 @@ export interface IServerState {
   messagesMap: TMessagesMap;
   detachedConversations: { [conversationKey: string]: boolean };
   users: TJoinedPublicUser[];
+  nicknames: Record<string, string>;
   roles: TJoinedRole[];
   publicSettings: TPublicServerSettings | undefined;
   info: TServerInfo | undefined;
@@ -125,6 +126,7 @@ const initialState: IServerState = {
   messagesMap: {},
   detachedConversations: {},
   users: [],
+  nicknames: {},
   roles: [],
   publicSettings: undefined,
   info: undefined,
@@ -1044,6 +1046,9 @@ export const serverSlice = createSlice({
       if (action.payload) closeMainViews(state);
 
       state.dmsOpen = action.payload;
+    },
+    setNicknames: (state, action: PayloadAction<Record<string, string>>) => {
+      state.nicknames = action.payload || {};
     }
   }
 });

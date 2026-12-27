@@ -84,5 +84,13 @@
   "failedLoadThreads": "Nepodařilo se načíst vlákna",
   "loadMoreThreads": "Načíst další",
   "closeConversation": "Zavřít konverzaci",
-  "couldNotCloseDM": "Nepodařilo se zavřít přímou zprávu"
+  "couldNotCloseDM": "Nepodařilo se zavřít přímou zprávu",
+  "youAreSharing": "Sdílíte svou obrazovku",
+  "stopSharingShort": "Zastavit",
+  "stopSharingLong": "Zastavit sdílení",
+  "cameraShort": "Kamera",
+  "screenShort": "Obrazovka",
+  "leaveCall": "Opustit hovor",
+  "leaveWhileSharingTitle": "Opustit hovor?",
+  "leaveWhileSharingMsg": "Sdílíte svou obrazovku. Opuštěním hovoru se ukončí i sdílení. Chcete-li zastavit jen sdílení, použijte tlačítko Zastavit sdílení."
 }

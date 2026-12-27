@@ -160,5 +160,21 @@
   "formatItalic": "Italic",
   "formatCode": "Code",
   "formatCodeBlock": "Code block",
-  "playVideo": "Play video"
+  "playVideo": "Play video",
+  "attachFile": "Attach file",
+  "emoji": "Choose emoji",
+  "sendMessage": "Send message",
+  "memberOffline": "Offline",
+  "memberOnline": "Online",
+  "channelStart": "Welcome to #{{name}}",
+  "conversationStart": "Your conversation starts here",
+  "conversationEmpty": "No messages yet. Start the conversation.",
+  "downloadFile": "Download",
+  "furiaChampion": "FURIA champions",
+  "furiaTribute": "Hail the Professor, FalleN",
+  "furiaKicker": "Counter-Strike 2",
+  "furiaGoat": "The greatest CS has ever seen.",
+  "furiaPhotoCredit": "Photos: Liquipedia",
+  "furiaProfessor": "The Professor",
+  "furiaRoster": "FURIA roster"
 }

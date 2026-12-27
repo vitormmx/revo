@@ -258,10 +258,10 @@ const Conversation = memo(
           ref={containerRef}
           onScroll={onScroll}
           data-messages-container={conversationKey}
-          className="flex-1 overflow-y-auto overflow-x-hidden px-2 pt-2 pb-7 animate-in fade-in duration-500"
+          className="revo-message-history min-h-0 flex-1 overflow-y-auto overflow-x-hidden px-3 py-6 md:px-6"
         >
           {isEmpty && emptyState}
-          <div className="space-y-4">
+          <div className="space-y-6">
             {groupedMessages.map((group) => (
               <MessagesGroup
                 key={group.key}

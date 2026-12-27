@@ -5,3 +5,6 @@
 /DockerCenas
 /experiments
 .direnv/
+
+*.keys.zip
+.keys.zip

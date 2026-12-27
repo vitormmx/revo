@@ -50,9 +50,7 @@ const loadBindings = (): THotkeyBinding[] => {
     return [];
   }
 
-  return stored.filter(
-    (bind) => isBinding(bind) && !isLegacyMouseCombo(bind.combo)
-  );
+  return stored.filter((bind) => isBinding(bind));
 };
 
 const createHotkeyDispatcher = () => {

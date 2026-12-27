@@ -133,8 +133,8 @@ const VoiceGrid = memo(
             : 'grid-cols-3';
 
       return (
-        <div className={cn('flex flex-col h-full', className)}>
-          <div className="flex-1 p-3 min-h-0 relative">
+        <div className={cn('revo-voice-grid flex flex-1 min-h-0 flex-col', className)}>
+          <div className="flex-1 p-4 min-h-0 relative">
             <div
               className={cn(
                 'grid size-full gap-3',
@@ -163,7 +163,7 @@ const VoiceGrid = memo(
                     'inline-flex items-center justify-center rounded px-3 py-2 gap-1',
                     'pointer-events-auto shadow-xl transition-all',
                     'bg-black/70 hover:bg-black/80',
-                    'hidden group-hover/voice-stage:inline-flex'
+                    'inline-flex'
                   )}
                   onClick={handleToggleParticipants}
                   aria-label={t('toggleParticipants')}
@@ -182,15 +182,15 @@ const VoiceGrid = memo(
           {regularCards.length > 0 && (
             <div
               className={cn(
-                'flex shrink-0 justify-center-safe gap-2 p-3 overflow-x-auto',
+                'revo-participant-strip flex shrink-0 justify-center-safe gap-3 overflow-x-auto',
                 'transition-all duration-300 ease-in-out',
                 hideParticipants
                   ? 'max-h-0 p-0 mt-0 opacity-0'
-                  : 'max-h-full p-3 -mt-3 opacity-100'
+                  : 'max-h-full px-4 pb-4 pt-0 opacity-100'
               )}
             >
               {regularCards.map((card, index) => (
-                <div key={index} className="shrink-0 w-40 h-24">
+                <div key={isValidElement(card) ? card.key : index} className="shrink-0 w-36 h-40">
                   {card}
                 </div>
               ))}
@@ -209,7 +209,7 @@ const VoiceGrid = memo(
     return (
       <div
         ref={containerRef}
-        className={cn('grid size-full gap-3 p-3', className)}
+        className={cn('revo-voice-grid grid flex-1 min-h-0 gap-3 p-4', className)}
         style={{
           gridTemplateColumns: `repeat(${gridCols}, 1fr)`,
           gridTemplateRows: `repeat(${rows}, 1fr)`

@@ -5,6 +5,8 @@ import { RevoRail } from '@/components/revo-rail';
 import { RightSidebar } from '@/components/right-sidebar';
 import { ThreadSidebar } from '@/components/thread-sidebar';
 import { TopBar } from '@/components/top-bar';
+import { ConversationHeaderTarget } from '@/components/top-bar/header-context';
+import { MobileVoiceBar } from '@/components/top-bar/mobile-voice-bar';
 import { VoiceChatSidebar } from '@/components/voice-chat-sidebar';
 import { VoiceProvider } from '@/components/voice-provider';
 import { useSelectedDmChannelId, useThreadSidebar } from '@/features/app/hooks';
@@ -24,8 +26,15 @@ import { ContentWrapper } from './content-wrapper';
 import { PreventBrowser } from './prevent-browser';
 
 const ServerView = memo(() => {
+  const [headerTarget, setHeaderTarget] = useState<HTMLDivElement | null>(null);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isMobileUsersOpen, setIsMobileUsersOpen] = useState(false);
+  const [isMobile, setIsMobile] = useState(
+    () => window.matchMedia('(max-width: 767px)').matches
+  );
+  const [isMembersOverlay, setIsMembersOverlay] = useState(
+    () => window.matchMedia('(max-width: 1279px)').matches
+  );
   const [isDesktopRightSidebarOpen, setIsDesktopRightSidebarOpen] = useState(
     getLocalStorageItemBool(LocalStorageKey.RIGHT_SIDEBAR_STATE, true)
   );
@@ -36,12 +45,82 @@ const ServerView = memo(() => {
   const { isOpen: isThreadSidebarOpen } = useThreadSidebar();
 
   const handleDesktopRightSidebarToggle = useCallback(() => {
-    setIsDesktopRightSidebarOpen((prev) => !prev);
-    setLocalStorageItemBool(
-      LocalStorageKey.RIGHT_SIDEBAR_STATE,
-      !isDesktopRightSidebarOpen
-    );
-  }, [isDesktopRightSidebarOpen]);
+    if (window.matchMedia('(max-width: 1279px)').matches) {
+      setIsMobileUsersOpen((prev) => !prev);
+      setIsMobileMenuOpen(false);
+      return;
+    }
+    setIsDesktopRightSidebarOpen((prev) => {
+      setLocalStorageItemBool(LocalStorageKey.RIGHT_SIDEBAR_STATE, !prev);
+      return !prev;
+    });
+  }, []);
+
+  const closeChannels = useCallback(() => {
+    setIsMobileMenuOpen(false);
+    document.getElementById('revo-channels-trigger')?.focus();
+  }, []);
+
+  const toggleChannels = useCallback(() => {
+    setIsMobileUsersOpen(false);
+    setIsMobileMenuOpen((prev) => !prev);
+  }, []);
+
+  useEffect(() => {
+    const query = window.matchMedia('(max-width: 767px)');
+    const update = () => {
+      setIsMobile(query.matches);
+      if (!query.matches) setIsMobileMenuOpen(false);
+    };
+    query.addEventListener('change', update);
+    return () => query.removeEventListener('change', update);
+  }, []);
+
+  useEffect(() => {
+    const query = window.matchMedia('(max-width: 1279px)');
+    const update = () => {
+      setIsMembersOverlay(query.matches);
+      setIsMobileUsersOpen(false);
+    };
+    query.addEventListener('change', update);
+    return () => query.removeEventListener('change', update);
+  }, []);
+
+  useEffect(() => {
+    if (!isMobile || !isMobileMenuOpen) return;
+    const drawer = document.getElementById('revo-channels-drawer');
+    const focusable = () =>
+      Array.from(
+        drawer?.querySelectorAll<HTMLElement>(
+          'button:not([disabled]), a[href], input:not([disabled]), [tabindex]:not([tabindex="-1"])'
+        ) ?? []
+      ).filter((element) => element.getClientRects().length > 0);
+    focusable()[0]?.focus();
+    const onKeyDown = (event: KeyboardEvent) => {
+      // Portaled dialogs and menus own their keyboard handling while focused.
+      if (!drawer?.contains(document.activeElement)) return;
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        event.stopPropagation();
+        setIsMobileMenuOpen(false);
+        document.getElementById('revo-channels-trigger')?.focus();
+      } else if (event.key === 'Tab') {
+        const items = focusable();
+        if (!items.length) return;
+        const first = items[0];
+        const last = items[items.length - 1];
+        if (event.shiftKey && document.activeElement === first) {
+          event.preventDefault();
+          last.focus();
+        } else if (!event.shiftKey && document.activeElement === last) {
+          event.preventDefault();
+          first.focus();
+        }
+      }
+    };
+    document.addEventListener('keydown', onKeyDown, true);
+    return () => document.removeEventListener('keydown', onKeyDown, true);
+  }, [isMobile, isMobileMenuOpen]);
 
   const handleSwipeRight = useCallback(() => {
     if (isMobileMenuOpen || isMobileUsersOpen) {
@@ -83,64 +162,71 @@ const ServerView = memo(() => {
     <VoiceProvider>
       <div
         data-testid={TestId.SERVER_VIEW}
-        className="flex h-dvh flex-col bg-background text-foreground dark"
+        className="revo-shell relative flex h-dvh min-h-0 overflow-hidden bg-background text-foreground dark"
         {...swipeHandlers}
       >
-        <TopBar
-          onToggleRightSidebar={handleDesktopRightSidebarToggle}
-          isOpen={isDesktopRightSidebarOpen}
+        <PreventBrowser />
+        <RevoRail />
+
+        {isMobileMenuOpen && (
+          <div
+            className="fixed inset-0 z-30 bg-black/50 md:hidden"
+            onClick={closeChannels}
+          />
+        )}
+        {isMobileUsersOpen && (
+          <div
+            className="fixed inset-0 z-30 bg-black/50 xl:hidden"
+            onClick={() => setIsMobileUsersOpen(false)}
+          />
+        )}
+
+        <LeftSidebar
+          inert={isMobile && !isMobileMenuOpen}
+          className={cn(
+            'fixed inset-y-0 left-0 z-40 h-full transition-transform duration-200 ease-out md:relative md:z-0 md:flex',
+            isMobileMenuOpen
+              ? 'translate-x-0'
+              : '-translate-x-full md:translate-x-0'
+          )}
         />
-        <div className="relative flex min-h-0 flex-1 overflow-hidden">
-          <PreventBrowser />
-          <RevoRail />
 
-          {isMobileMenuOpen && (
-            <div
-              className="md:hidden fixed inset-0 bg-black/50 z-30"
-              onClick={() => setIsMobileMenuOpen(false)}
+        <div className="relative flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden">
+          <TopBar
+            headerRef={setHeaderTarget}
+            onToggleRightSidebar={handleDesktopRightSidebarToggle}
+            onToggleChannels={toggleChannels}
+            isOpen={
+              isMembersOverlay ? isMobileUsersOpen : isDesktopRightSidebarOpen
+            }
+            channelsOpen={isMobileMenuOpen}
+          />
+          <MobileVoiceBar />
+          <div className="relative flex min-h-0 min-w-0 flex-1 overflow-hidden">
+            <ConversationHeaderTarget.Provider value={headerTarget}>
+              <ContentWrapper
+                isDmMode={dmsOpen}
+                selectedDmChannelId={selectedDmChannelId}
+              />
+            </ConversationHeaderTarget.Provider>
+            <VoiceChatSidebar />
+            <ThreadSidebar isOpen={isThreadSidebarOpen} />
+            <RightSidebar
+              className={cn(
+                'fixed inset-y-0 right-0 z-40 h-full xl:relative xl:z-0',
+                isMobileUsersOpen
+                  ? 'translate-x-0'
+                  : 'translate-x-full xl:translate-x-0'
+              )}
+              isOpen={
+                isMembersOverlay ? isMobileUsersOpen : isDesktopRightSidebarOpen
+              }
             />
-          )}
-
-          {isMobileUsersOpen && (
-            <div
-              className="lg:hidden fixed inset-0 bg-black/50 z-30"
-              onClick={() => setIsMobileUsersOpen(false)}
-            />
-          )}
-
-          <LeftSidebar
-            className={cn(
-              'md:relative md:flex fixed inset-0 left-0 h-full z-40 md:z-0 transition-transform duration-300 ease-in-out',
-              isMobileMenuOpen
-                ? 'translate-x-0'
-                : '-translate-x-full md:translate-x-0'
-            )}
-          />
-
-          <ContentWrapper
-            isDmMode={dmsOpen}
-            selectedDmChannelId={selectedDmChannelId}
-          />
-
-          <VoiceChatSidebar />
-
-          <ThreadSidebar isOpen={isThreadSidebarOpen} />
-
-          <RightSidebar
-            className={cn(
-              'fixed top-0 bottom-0 right-0 h-full z-40',
-              'lg:relative lg:z-0',
-              isMobileUsersOpen
-                ? 'translate-x-0 lg:translate-x-0'
-                : 'translate-x-full lg:translate-x-0'
-            )}
-            isOpen={isMobileUsersOpen || isDesktopRightSidebarOpen}
-          />
-
-          <Protect permission={Permission.MANAGE_USERS}>
-            <ModViewSheet />
-          </Protect>
+          </div>
         </div>
+        <Protect permission={Permission.MANAGE_USERS}>
+          <ModViewSheet />
+        </Protect>
       </div>
     </VoiceProvider>
   );

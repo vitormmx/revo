@@ -84,5 +84,13 @@
   "failedLoadThreads": "加载话题失败",
   "loadMoreThreads": "加载更多",
   "closeConversation": "关闭会话",
-  "couldNotCloseDM": "无法关闭私信"
+  "couldNotCloseDM": "无法关闭私信",
+  "youAreSharing": "你正在共享屏幕",
+  "stopSharingShort": "停止",
+  "stopSharingLong": "停止共享",
+  "cameraShort": "摄像头",
+  "screenShort": "屏幕",
+  "leaveCall": "离开通话",
+  "leaveWhileSharingTitle": "离开通话？",
+  "leaveWhileSharingMsg": "你正在共享屏幕。离开通话也会停止共享。如果只想停止共享，请使用“停止共享”按钮。"
 }

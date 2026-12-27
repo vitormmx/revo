@@ -19,6 +19,7 @@ import { Routing } from './components/routing/index.tsx';
 import { ServerScreensProvider } from './components/server-screens/index.tsx';
 import { ThemeProvider } from './components/theme-provider/index.tsx';
 import { exposePluginStore } from './features/server/plugins/plugin-store.ts';
+import { initRevoAdminSync } from './features/server/revo-admin-sync.ts';
 import { store } from './features/store.ts';
 import { exposeLibs, exposeReact } from './helpers/exposes.ts';
 import { isDebug } from './helpers/is-debug.ts';
@@ -31,6 +32,7 @@ reloadOnStaleChunk();
 exposeReact();
 exposeLibs();
 exposePluginStore();
+initRevoAdminSync();
 
 await i18nReady;
 

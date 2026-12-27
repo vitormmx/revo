@@ -10,6 +10,7 @@ import { LocalStorageKey } from '@/helpers/storage';
 import { cn } from '@/lib/utils';
 import { TestId } from '@sharkord/shared';
 import { memo } from 'react';
+import { FuriaTribute } from '../furia-tribute';
 import { Categories } from './categories';
 import { DirectMessages } from './direct-messages';
 import { DmButton } from './direct-messages/dm-button';
@@ -23,13 +24,14 @@ import { VoiceControl } from './voice-control';
 
 const MIN_WIDTH = 200;
 const MAX_WIDTH = 400;
-const DEFAULT_WIDTH = 288; // w-72 = 288px
+const DEFAULT_WIDTH = 256; // Used only when no saved width exists.
 
 type TLeftSidebarProps = {
   className?: string;
+  inert?: boolean;
 };
 
-const LeftSidebar = memo(({ className }: TLeftSidebarProps) => {
+const LeftSidebar = memo(({ className, inert }: TLeftSidebarProps) => {
   const serverName = useServerName();
   const dmsOpen = useDmsOpen();
   const threadsOpen = useThreadsOpen();
@@ -48,6 +50,8 @@ const LeftSidebar = memo(({ className }: TLeftSidebarProps) => {
 
   return (
     <ResizableSidebar
+      id="revo-channels-drawer"
+      inert={inert}
       storageKey={LocalStorageKey.LEFT_SIDEBAR_WIDTH}
       minWidth={MIN_WIDTH}
       maxWidth={MAX_WIDTH}
@@ -56,18 +60,21 @@ const LeftSidebar = memo(({ className }: TLeftSidebarProps) => {
       className={cn('revo-channels h-full', className)}
       data-testid={TestId.LEFT_SIDEBAR}
     >
-      <div className="flex w-full justify-between h-12 items-center border-b border-border px-4">
-        <h2
-          className="font-semibold text-foreground truncate cursor-pointer"
+      <div className="flex h-14 w-full shrink-0 items-center justify-between border-b border-border px-4">
+        <button
+          type="button"
+          className="min-w-0 truncate text-left font-semibold text-foreground"
+          title={serverName}
           onClick={() => setSelectedChannelId(undefined)}
           data-testid={TestId.LEFT_SIDEBAR_SERVER_NAME}
         >
           {serverName}
-        </h2>
+        </button>
         <div>
           <ServerDropdownMenu />
         </div>
       </div>
+      <FuriaTribute />
       <div className="space-y-0.5 border-b border-border px-2 py-2">
         {publicSettings?.directMessagesEnabled && <DmButton />}
         <ThreadsButton />

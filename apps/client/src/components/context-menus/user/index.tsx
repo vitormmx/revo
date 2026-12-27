@@ -3,24 +3,40 @@ import { UserAvatar } from '@/components/user-avatar';
 import { useStreamVolumeControl } from '@/components/voice-provider/hooks/use-stream-volume-control';
 import { setModViewOpen, setSelectedDmChannelId } from '@/features/app/actions';
 import { setDmsOpen } from '@/features/server/actions';
+import {
+  moveUserToVoiceChannel,
+  setServerNickname
+} from '@/features/server/revo-admin-sync';
 import { useCan, useUserRoles } from '@/features/server/hooks';
+import { useChannels } from '@/features/server/channels/hooks';
 import {
   useIsOwnUser,
   useUserById,
   useUserRoleColor
 } from '@/features/server/users/hooks';
 import { getTRPCClient } from '@/lib/trpc';
-import { getTrpcError, Permission } from '@sharkord/shared';
+import { ChannelType, getTrpcError, Permission } from '@sharkord/shared';
 import {
   ContextMenu,
   ContextMenuContent,
   ContextMenuItem,
   ContextMenuSeparator,
+  ContextMenuSub,
+  ContextMenuSubContent,
+  ContextMenuSubTrigger,
   ContextMenuTrigger,
   Slider
 } from '@sharkord/ui';
-import { Copy, MessageSquare, Shield, Volume2, VolumeX } from 'lucide-react';
-import { memo, useCallback, type ReactNode } from 'react';
+import {
+  ArrowRightLeft,
+  Copy,
+  MessageSquare,
+  Pencil,
+  Shield,
+  Volume2,
+  VolumeX
+} from 'lucide-react';
+import { memo, useCallback, useMemo, type ReactNode } from 'react';
 import { toast } from 'sonner';
 
 type TUserContextMenuProps = {
@@ -41,6 +57,48 @@ const UserContextMenu = memo(({ children, userId }: TUserContextMenuProps) => {
 
   const canModerate =
     can(Permission.MANAGE_USERS) || can(Permission.MANAGE_ROLES);
+  const channels = useChannels();
+  const voiceChannels = useMemo(
+    () => channels.filter((c) => c.type === ChannelType.VOICE),
+    [channels]
+  );
+
+  const handleRenameUser = useCallback(async () => {
+    const current = user?.name || '';
+    const next = window.prompt(
+      `Novo apelido visual para ${current} (deixe vazio para restaurar o nome original):`,
+      current
+    );
+    if (next === null) return;
+    try {
+      await setServerNickname(userId, next.trim());
+      toast.success(
+        next.trim()
+          ? `Apelido alterado para "${next.trim()}"`
+          : 'Apelido removido (nome original restaurado)'
+      );
+    } catch (err) {
+      toast.error(
+        err instanceof Error ? err.message : 'Erro ao alterar apelido'
+      );
+    }
+  }, [user?.name, userId]);
+
+  const handleMoveUser = useCallback(
+    async (channelId: number, channelName: string) => {
+      try {
+        await moveUserToVoiceChannel(userId, channelId, channelName);
+        toast.success(
+          `Movendo ${user?.name || 'usuário'} para ${channelName}...`
+        );
+      } catch (err) {
+        toast.error(
+          err instanceof Error ? err.message : 'Erro ao mover usuário'
+        );
+      }
+    },
+    [user?.name, userId]
+  );
 
   const handleOpenDm = useCallback(async () => {
     const trpc = getTRPCClient();
@@ -139,6 +197,29 @@ const UserContextMenu = memo(({ children, userId }: TUserContextMenuProps) => {
         {canModerate && (
           <>
             <ContextMenuSeparator />
+            <ContextMenuItem onClick={handleRenameUser}>
+              <Pencil className="mr-2 size-4" />
+              <span>Alterar Apelido</span>
+            </ContextMenuItem>
+            {voiceChannels.length > 0 && (
+              <ContextMenuSub>
+                <ContextMenuSubTrigger>
+                  <ArrowRightLeft className="mr-2 size-4" />
+                  <span>Mover para sala</span>
+                </ContextMenuSubTrigger>
+                <ContextMenuSubContent className="w-48">
+                  {voiceChannels.map((ch) => (
+                    <ContextMenuItem
+                      key={ch.id}
+                      onClick={() => handleMoveUser(ch.id, ch.name)}
+                    >
+                      <Volume2 className="mr-2 size-3.5 text-muted-foreground" />
+                      <span className="truncate">{ch.name}</span>
+                    </ContextMenuItem>
+                  ))}
+                </ContextMenuSubContent>
+              </ContextMenuSub>
+            )}
             <ContextMenuItem onClick={handleOpenModView}>
               <Shield className="mr-2 size-4" />
               <span>Cargos e Moderação</span>

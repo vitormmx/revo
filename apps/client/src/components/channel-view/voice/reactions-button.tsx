@@ -92,7 +92,7 @@ const ReactionsButton = memo(() => {
           <Button
             variant="ghost"
             size="icon"
-            className="rounded size-8 transition-all duration-200 hover:bg-muted/60"
+            className="rounded-lg size-11 bg-muted transition-colors duration-100 hover:bg-accent"
             aria-label={t('sendVoiceReaction')}
           >
             <Smile className="size-4" />

@@ -1,5 +1,4 @@
 import { RelativeTime } from '@/components/relative-time';
-import { useSelectedChannelId } from '@/features/server/channels/hooks';
 import { useUserById } from '@/features/server/users/hooks';
 import { getTRPCClient } from '@/lib/trpc';
 import { getTrpcError, type TJoinedMessage } from '@sharkord/shared';
@@ -92,16 +91,16 @@ const PinnedMessageGroupWrapper = memo(
 );
 
 type TPinnedMessagesPopoverProps = {
+  channelId: number;
   onScrollToMessage: (messageId: number) => Promise<void>;
 };
 
 const PinnedMessagesPopover = memo(
-  ({ onScrollToMessage }: TPinnedMessagesPopoverProps) => {
+  ({ channelId: selectedChannelId, onScrollToMessage }: TPinnedMessagesPopoverProps) => {
     const { t } = useTranslation();
     const [isOpen, setIsOpen] = useState(false);
     const [pinnedMessages, setPinnedMessages] = useState<TJoinedMessage[]>([]);
     const [loading, setLoading] = useState(false);
-    const selectedChannelId = useSelectedChannelId();
 
     const togglePinnedMessages = useCallback(() => {
       setIsOpen((prev) => !prev);
@@ -156,6 +155,7 @@ const PinnedMessagesPopover = memo(
         <PopoverTrigger asChild>
           <IconButton
             icon={Pin}
+            aria-label={t('pinnedMessagesTitle')}
             size="sm"
             variant="ghost"
             onClick={togglePinnedMessages}
@@ -164,7 +164,7 @@ const PinnedMessagesPopover = memo(
         <PopoverContent
           align="end"
           side="bottom"
-          className="w-120 max-h-120 overflow-auto"
+          className="w-120 max-w-[calc(100vw-24px)] max-h-120 overflow-auto"
         >
           <div className="px-4 py-2 font-semibold">
             {t('pinnedMessagesTitle')}

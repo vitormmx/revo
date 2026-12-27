@@ -1,58 +1,78 @@
-/* revo visual system: static surfaces keep calls and screen sharing in focus */
+@import './revo-fonts.css';
+@import './revo-voice.css';
+/* theme tokens: the furia championship theme (black and white, champion gold).
+   to go back to the violet revo look, restore the previous values here */
+:root {
+  --revo-bg-deep: #050505;
+  --revo-surface: #0e0e0e;
+  --revo-bg: #141414;
+  --revo-raised: #1f1f1f;
+  --revo-line: #262626;
+  --revo-line-strong: #333333;
+  --revo-text: #f5f5f5;
+  --revo-text-soft: #d0d0d0;
+  --revo-text-muted: #a3a3a3;
+  --revo-accent: #ffffff;
+  --revo-accent-strong: #e8e8e8;
+  --revo-accent-soft: #d4d4d4;
+  --revo-accent-bg: #2a2a2a;
+  --revo-on-accent: #000000;
+  --revo-gold: #d4a72c;
+}/* revo visual system: static surfaces keep calls and screen sharing in focus */
 .dark {
-  --background: #22212c;
-  --foreground: #efedf6;
-  --card: #1b1a24;
-  --card-foreground: #efedf6;
-  --popover: #17161f;
-  --popover-foreground: #efedf6;
-  --primary: #8b5cf6;
-  --primary-foreground: #fff;
-  --secondary: #302d40;
-  --secondary-foreground: #e8e4f5;
-  --muted: #2b2938;
-  --muted-foreground: #a7a3b7;
-  --accent: #343044;
+  --background: var(--revo-bg);
+  --foreground: var(--revo-text);
+  --card: var(--revo-surface);
+  --card-foreground: var(--revo-text);
+  --popover: var(--revo-bg-deep);
+  --popover-foreground: var(--revo-text);
+  --primary: var(--revo-accent);
+  --primary-foreground: var(--revo-on-accent);
+  --secondary: var(--revo-raised);
+  --secondary-foreground: var(--revo-text);
+  --muted: var(--revo-raised);
+  --muted-foreground: var(--revo-text-muted);
+  --accent: var(--revo-raised);
   --accent-foreground: #fff;
   --border: #ffffff0e;
   --input: #ffffff16;
-  --ring: #a78bfa;
-  --sidebar: #1b1a24;
-  --sidebar-foreground: #efedf6;
-  --sidebar-primary: #8b5cf6;
-  --sidebar-primary-foreground: #fff;
-  --sidebar-accent: #343044;
+  --ring: var(--revo-accent-soft);
+  --sidebar: var(--revo-surface);
+  --sidebar-foreground: var(--revo-text);
+  --sidebar-primary: var(--revo-accent);
+  --sidebar-primary-foreground: var(--revo-on-accent);
+  --sidebar-accent: var(--revo-raised);
   --sidebar-accent-foreground: #fff;
   --sidebar-border: #ffffff0e;
-  --scrollbar-track-color-dark: #1b1a24;
-  --scrollbar-thumb-color-dark: #403b53;
-  --scrollbar-thumb-hover-color-dark: #625975;
+  --scrollbar-track-color-dark: var(--revo-surface);
+  --scrollbar-thumb-color-dark: #3a3a3a;
+  --scrollbar-thumb-hover-color-dark: #5a5a5a;
 }
 body { font-family: Inter, 'Segoe UI', system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
 button, input, textarea { font: inherit; }
 button:focus-visible, [role=button]:focus-visible { outline: 2px solid var(--ring); outline-offset: 3px; }
-.revo-brand { display: inline-flex; align-items: center; gap: 10px; color: #f7f5ff; font-size: 24px; font-weight: 850; letter-spacing: -1.5px; line-height: 1; }
+.revo-brand { display: inline-flex; align-items: center; gap: 10px; color: var(--revo-text); font-size: 24px; font-weight: 850; letter-spacing: -1.5px; line-height: 1; }
 .revo-brand svg { width: 29px; height: 29px; flex-shrink: 0; }
-.revo-brand-dot { color: #a78bfa; }
-.revo-topbar { background: #15141d; height: 44px; flex-shrink: 0; }
-.revo-channels { background: #1b1a24; flex-shrink: 0; }
-.revo-channels > .h-12 { height: 60px; padding-inline: 20px; }
+.revo-brand-dot { color: var(--revo-accent-soft); }
+.revo-topbar { background: var(--revo-surface); height: 56px; flex-shrink: 0; }
+.revo-channels { background: var(--revo-surface); flex-shrink: 0; }
+.revo-channels > .h-14 { height: 56px; padding-inline: 16px; }
 .revo-channels h2 { font-size: 16px; letter-spacing: -.3px; }
 .revo-channels .overflow-y-auto { padding: 8px; }
 .revo-channels [data-testid=channel-item] { border-radius: 7px; }
-.revo-members { background: #1e1d27; flex-shrink: 0; }
-.revo-members h3 { color: #a7a3b7; font-size: 11px; text-transform: uppercase; letter-spacing: 1.4px; }
+.revo-members { background: var(--revo-surface); flex-shrink: 0; }
+.revo-members h3 { color: var(--revo-text-muted); font-size: 11px; text-transform: uppercase; letter-spacing: 1.4px; }
 .revo-members [data-testid=member-item] { padding-block: 9px; border-radius: 8px; }
-.revo-user-control { margin: 8px; border: 1px solid #ffffff0d; border-radius: 12px; background: #14131c; min-height: 60px; }
+.revo-user-control { margin: 8px; border: 1px solid #ffffff0d; border-radius: 12px; background: var(--revo-bg-deep); min-height: 60px; }
 .messages-group { border-radius: 6px; }
 .messages-group:hover { background: #ffffff03; }
-.dark input:not([type=checkbox]):not([type=range]):not([type=color]), .dark textarea { background-color: #15141d; border-color: #ffffff12; border-radius: 8px; }
-.dark input:focus, .dark textarea:focus { border-color: #8b5cf6; }
-.revo-settings { background: #22212c; }
-.revo-settings > div:first-child { background: #15141d; }
-.revo-settings nav { background: #1b1a24; padding: 28px 14px; width: 252px; }
-.revo-settings nav button { color: #a7a3b7; padding: 11px 14px; }
-.revo-settings nav button[aria-current=page] { background: #8b5cf61a; color: #c4b5fd; box-shadow: inset 3px 0 #a78bfa; }
+.dark input:not([type=checkbox]):not([type=range]):not([type=color]), .dark textarea { background-color: var(--revo-bg-deep); border-color: #ffffff12; border-radius: 8px; }
+.dark input:focus, .dark textarea:focus { border-color: var(--revo-accent); }
+.revo-settings { background: var(--revo-bg); }
+.revo-settings > div:first-child { background: var(--revo-bg-deep); }
+.revo-settings nav { background: var(--revo-surface); padding: 28px 14px; width: 252px; }
+.revo-settings nav button { color: var(--revo-text-muted); padding: 11px 14px; }
+.revo-settings nav button[aria-current=page] { background: color-mix(in srgb, var(--revo-accent) 10%, transparent); color: var(--revo-accent-soft); box-shadow: inset 3px 0 var(--revo-accent-soft); }
 .revo-settings main > div:first-child { max-width: 1120px; padding: 40px; }
 .revo-profile-section { background: transparent; border: 0; box-shadow: none; padding: 0; gap: 28px; }
 .revo-profile-section > div { padding-inline: 0; }
@@ -62,45 +82,215 @@ button:focus-visible, [role=button]:focus-visible { outline: 2px solid var(--rin
 .revo-profile-fields { display: flex; flex-direction: column; gap: 24px; min-width: 0; }
 .revo-profile-fields textarea { min-height: 120px; resize: vertical; }
 .revo-preview { position: sticky; top: 0; min-width: 0; }
-.revo-eyebrow { font-size: 10px; font-weight: 750; letter-spacing: 1.8px; text-transform: uppercase; color: #a7a3b7; }
+.revo-eyebrow { font-size: 10px; font-weight: 750; letter-spacing: 1.8px; text-transform: uppercase; color: var(--revo-text-muted); }
 .revo-preview > .revo-eyebrow { margin-bottom: 14px; }
-.revo-profile-card { overflow: hidden; border-radius: 16px; border: 1px solid #ffffff0d; background: #15141d; box-shadow: 0 12px 32px #0003; }
+.revo-profile-card { overflow: hidden; border-radius: 16px; border: 1px solid #ffffff0d; background: var(--revo-bg-deep); box-shadow: 0 12px 32px #0003; }
 .revo-profile-banner { height: 112px; background-image: linear-gradient(135deg,#ffffff14,transparent); }
 .revo-profile-banner img { width: 100%; height: 100%; object-fit: cover; }
-.revo-preview-avatar { width: 88px; height: 88px; border: 6px solid #15141d; border-radius: 50%; margin: -40px 0 0 20px; position: relative; display: grid; place-items: center; font-size: 32px; font-weight: 800; color: white; overflow: hidden; }
+.revo-preview-avatar { width: 88px; height: 88px; border: 6px solid var(--revo-bg-deep); border-radius: 50%; margin: -40px 0 0 20px; position: relative; display: grid; place-items: center; font-size: 32px; font-weight: 800; color: white; overflow: hidden; }
 .revo-preview-avatar img { width: 100%; height: 100%; object-fit: cover; }
 .revo-profile-body { padding: 16px 22px 26px; }
 .revo-profile-body h3 { font-size: 22px; font-weight: 750; overflow-wrap: anywhere; }
 .revo-profile-divider { height: 1px; background: #ffffff10; margin: 18px 0; }
-.revo-preview-bio { white-space: pre-wrap; overflow-wrap: anywhere; color: #c5c1d3; font-size: 13px; line-height: 1.7; margin-top: 9px; }
-.revo-preview-hint { margin-top: 14px; color: #a7a3b7; font-size: 12px; line-height: 1.7; }
-.revo-connect { background: radial-gradient(ellipse at 10% 20%,#8b5cf617,transparent 48%),#15141d; display: grid; grid-template-columns: minmax(0,560px) minmax(300px,420px); column-gap: clamp(40px,8vw,150px); align-content: center; justify-content: center; padding: 64px; overflow-y: auto; }
+.revo-preview-bio { white-space: pre-wrap; overflow-wrap: anywhere; color: var(--revo-text-soft); font-size: 13px; line-height: 1.7; margin-top: 9px; }
+.revo-preview-hint { margin-top: 14px; color: var(--revo-text-muted); font-size: 12px; line-height: 1.7; }
+.revo-connect { background: radial-gradient(ellipse at 10% 20%,color-mix(in srgb, var(--revo-accent) 9%, transparent),transparent 48%),var(--revo-bg-deep); display: grid; grid-template-columns: minmax(0,560px) minmax(300px,420px); column-gap: clamp(40px,8vw,150px); align-content: center; justify-content: center; padding: 64px; overflow-y: auto; }
 .revo-connect-story { grid-column: 1; grid-row: 1 / span 3; align-self: center; }
 .revo-connect-story > .revo-brand { font-size: 38px; margin-bottom: 70px; }
 .revo-connect-story > .revo-brand svg { width: 44px; height: 44px; }
-.revo-connect-story > .revo-eyebrow { display: block; color: #b79bfb; margin-bottom: 20px; }
-.revo-connect-story h1 { color: #f5f2ff; font-size: clamp(40px,4.6vw,68px); letter-spacing: -3px; line-height: 1.05; font-weight: 800; max-width: 540px; text-wrap: balance; }
-.revo-connect-story > p { color: #a7a3b7; max-width: 360px; margin-top: 25px; line-height: 1.8; font-size: 15px; }
+.revo-connect-story > .revo-eyebrow { display: block; color: var(--revo-accent-soft); margin-bottom: 20px; }
+.revo-connect-story h1 { color: var(--revo-text); font-size: clamp(40px,4.6vw,68px); letter-spacing: -3px; line-height: 1.05; font-weight: 800; max-width: 540px; text-wrap: balance; }
+.revo-connect-story > p { color: var(--revo-text-muted); max-width: 360px; margin-top: 25px; line-height: 1.8; font-size: 15px; }
 .revo-connect-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 38px; }
-.revo-connect-tags span { border: 1px solid #ffffff13; border-radius: 30px; padding: 8px 13px; color: #c5c1d3; font-size: 11px; }
-.revo-connect-card { grid-column: 2; max-width: 420px; background: #201e2a; border: 1px solid #ffffff0f; padding: 32px 12px; border-radius: 20px; box-shadow: 0 30px 90px #0003; }
+.revo-connect-tags span { border: 1px solid #ffffff13; border-radius: 30px; padding: 8px 13px; color: var(--revo-text-soft); font-size: 11px; }
+.revo-connect-card { grid-column: 2; max-width: 420px; background: var(--revo-surface); border: 1px solid #ffffff0f; padding: 32px 12px; border-radius: 20px; box-shadow: 0 30px 90px #0003; }
 .revo-connect > a, .revo-connect > div:last-child { grid-column: 2; justify-self: center; margin-top: 12px; }
 .revo-connect-card input { min-height: 44px; }
 .revo-connect-card [data-testid=connect-button] { min-height: 44px; font-weight: 650; }
 @media(max-width:1100px) { .revo-profile-grid { grid-template-columns: minmax(0,1fr); } .revo-preview { position: static; max-width: 340px; } .revo-connect { padding: 32px; column-gap: 40px; } }
 @media(max-width:767px) { .revo-settings nav { width: min(280px,85vw); } .revo-settings main > div:first-child { padding: 24px 18px; } .revo-connect { display: flex; justify-content: flex-start; padding: 32px 20px; gap: 20px; } .revo-connect-story { text-align: center; width: 100%; } .revo-connect-story > .revo-brand { margin-bottom: 24px; } .revo-connect-story h1 { font-size: 36px; letter-spacing: -1.5px; margin: auto; } .revo-connect-story > p, .revo-connect-tags, .revo-connect-story > .revo-eyebrow { display: none; } .revo-connect-card { flex-shrink: 0; padding: 16px 0; } .revo-connect > a, .revo-connect > div:last-child { margin-top: 0; } }
 @media(prefers-reduced-motion:reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; } }
-.revo-rail { flex-direction: column; align-items: center; flex-shrink: 0; width: 72px; padding: 16px 10px; gap: 12px; background: #15141d; }
-.revo-rail button { width: 48px; height: 48px; display: grid; place-items: center; border-radius: 16px; background: #25222f; color: #a7a3b7; transition: background .15s, color .15s; }
-.revo-rail button:hover, .revo-rail button[aria-pressed=true] { color: white; background: #8b5cf6; }
-.revo-rail .revo-brand svg { width: 48px; height: 48px; }
+/* Shell-only tokens: leave other screens and themes unchanged. */
+.revo-shell.dark {
+  --background: var(--revo-bg-deep);
+  --foreground: var(--revo-text);
+  --card: var(--revo-surface);
+  --card-foreground: var(--revo-text);
+  --popover: var(--revo-raised);
+  --popover-foreground: var(--revo-text);
+  --primary: var(--revo-accent-strong);
+  --primary-foreground: var(--revo-on-accent);
+  --muted: var(--revo-raised);
+  --muted-foreground: var(--revo-text-muted);
+  --accent: var(--revo-raised);
+  --accent-foreground: var(--revo-text);
+  --border: var(--revo-line-strong);
+  --input: var(--revo-text-muted);
+  --ring: var(--revo-accent-soft);
+}
+@media (max-width: 767px) {
+  .revo-shell .revo-channels, .revo-shell .revo-members { max-width: calc(100vw - 44px); }
+  .revo-shell input:not([type=checkbox]):not([type=range]):not([type=color]),
+  .revo-shell textarea { font-size: 16px; }
+}
+.revo-rail { flex-direction: column; align-items: center; flex-shrink: 0; width: 64px; padding: 12px 10px; gap: 12px; background: var(--revo-bg-deep); }
+.revo-rail button { position: relative; width: 44px; height: 44px; flex-shrink: 0; display: grid; place-items: center; border-radius: 12px; background: var(--revo-raised); color: var(--revo-text-muted); transition: background .1s ease-out, color .1s ease-out; }
+.revo-rail button:hover { color: var(--revo-text); background: var(--revo-raised); }
+.revo-rail button[aria-pressed=true] { color: var(--revo-text); background: var(--revo-accent-bg); }
+.revo-rail button[aria-pressed=true]::before { content: ''; position: absolute; left: -10px; width: 3px; height: 24px; border-radius: 0 3px 3px 0; background: var(--revo-accent); }
+.revo-rail .revo-brand svg { width: 40px; height: 40px; }
 .revo-rail-divider { width: 28px; height: 1px; background: #ffffff14; }
 .revo-rail .revo-rail-settings { margin-top: auto; }
 .revo-rail .revo-rail-voice { color: #6ee7b7; background: #6ee7b711; }
-.revo-connect > .revo-download { color: #c4b5fd; font-size: 13px; font-weight: 600; text-decoration: none; }
+.revo-connect > .revo-download { color: var(--revo-accent-soft); font-size: 13px; font-weight: 600; text-decoration: none; }
 .revo-connect > .revo-download:hover { text-decoration: underline; }
-.revo-voice-quality { display: flex; gap: 18px; align-items: center; padding: 22px; margin-top: 22px; background: linear-gradient(120deg,#8b5cf61c,#8b5cf604); border: 1px solid #a78bfa26; border-radius: 14px; }
-.revo-voice-quality-icon { display: grid; place-items: center; width: 56px; height: 56px; flex-shrink: 0; border-radius: 16px; background: #8b5cf624; color: #c4b5fd; }
+.revo-voice-quality { display: flex; gap: 18px; align-items: center; padding: 22px; margin-top: 22px; background: linear-gradient(120deg,color-mix(in srgb, var(--revo-accent) 11%, transparent),color-mix(in srgb, var(--revo-accent) 2%, transparent)); border: 1px solid #a78bfa26; border-radius: 14px; }
+.revo-voice-quality-icon { display: grid; place-items: center; width: 56px; height: 56px; flex-shrink: 0; border-radius: 16px; background: color-mix(in srgb, var(--revo-accent) 14%, transparent); color: var(--revo-accent-soft); }
+.revo-player-photo { display: inline-flex; width: 40px; height: 40px; flex: 0 0 40px; align-items: center; justify-content: center; overflow: hidden; border-radius: 10px; background: var(--revo-raised); color: var(--revo-accent-soft); }
+.revo-player-photo img { width: 100%; height: 100%; object-fit: cover; object-position: center top; }
 .revo-voice-quality h3 { font-size: 19px; font-weight: 700; margin: 4px 0; letter-spacing: -.4px; }
 .revo-voice-quality p { color: var(--muted-foreground); font-size: 12px; line-height: 1.6; }
 @media(max-width:600px) { .revo-voice-quality { padding: 16px; gap: 12px; } .revo-voice-quality h3 { font-size: 17px; } }
+
+/* Chat candidate: geometry and typography from revo_canal_de_texto_strat_mirage. */
+.revo-shell { font-family: 'Instrument Sans', 'Segoe UI', sans-serif; font-size: 14px; line-height: 20px; }
+.revo-shell.dark { --secondary: var(--revo-raised); --secondary-foreground: var(--revo-text); --border: var(--revo-line); }
+.revo-shell .font-mono, .revo-message-time, .revo-reaction { font-family: 'Red Hat Mono', monospace; font-variant-numeric: tabular-nums; }
+.revo-shell h2 { font-family: 'Alatsi', sans-serif; font-weight: 400; }
+.revo-shell .revo-rail { border-right: 1px solid var(--revo-line); padding-inline: 12px; }
+.revo-shell .revo-rail button { width: 40px; height: 40px; background: transparent; }
+.revo-shell .revo-rail button:hover { background: var(--revo-raised); }
+.revo-shell .revo-rail button[aria-pressed=true] { background: var(--revo-accent-bg); }
+.revo-shell .revo-rail button[aria-pressed=true]::before { left: -12px; }
+.revo-shell .revo-rail .revo-brand svg { width: 32px; height: 32px; }
+.revo-shell .revo-rail-divider { width: 32px; background: var(--revo-line); }
+.revo-shell .revo-rail .revo-rail-hub { color: #f59e0b; border: 1px solid #472a00; background: #472a0033; }
+.revo-header-target:has(.revo-context-header) > .revo-header-fallback { display: none; }
+.revo-context-header > div > div:first-child { flex: 1; }
+.revo-context-header > div > div:first-child > svg { width: 20px; height: 20px; flex-shrink: 0; color: var(--revo-accent-soft); }
+.revo-channel-title { flex-shrink: 0; max-width: 220px; line-height: 22px; }
+.revo-shell .revo-channel-actions button { width: 36px; height: 36px; }
+.revo-shell .revo-search { width: auto; max-width: 200px; height: 36px; background: var(--revo-bg-deep); border: 1px solid var(--revo-line-strong); border-radius: 8px; }
+.revo-shell .revo-search kbd { font: 500 11px/14px 'Red Hat Mono', monospace; background: var(--revo-raised); border: 0; }
+.revo-shell .revo-channels { border-right: 1px solid var(--revo-line); }
+.revo-shell .revo-channels .overflow-y-auto { padding: 12px 8px; }
+.revo-shell .revo-category > div:first-child { padding: 4px; font-size: 11px; line-height: 14px; letter-spacing: .4px; text-transform: uppercase; }
+.revo-shell .revo-category > div:first-child button { width: 20px; height: 24px; }
+.revo-shell .revo-category > div:first-child button svg { width: 14px; height: 14px; }
+.revo-shell .revo-channels [data-testid=channel-item] { position: relative; min-height: 32px; border-radius: 6px; }
+.revo-shell .revo-channels [data-testid=channel-item][aria-current=page] { background: var(--revo-accent-bg); color: var(--revo-text); font-weight: 600; }
+.revo-shell .revo-channels [data-testid=channel-item][aria-current=page]::before { content: ''; position: absolute; left: 0; height: 16px; width: 3px; background: var(--revo-accent); border-radius: 3px; }
+.revo-shell .revo-channels [data-testid=channel-item] svg { flex-shrink: 0; }
+.revo-shell .revo-voice-dock { background: var(--revo-bg-deep); }
+.revo-shell .revo-voice-dock > div:first-child { padding: 10px 12px; background: transparent; flex-wrap: wrap; }
+.revo-shell .revo-voice-dock .text-green-600 { color: #22c55e; }
+.revo-shell .revo-voice-dock > div:last-child { padding: 0 12px 10px; }
+.revo-shell .revo-user-control { margin: 0; border-radius: 0; border: 0; border-top: 1px solid var(--revo-line); background: var(--revo-surface); padding: 8px 12px; }
+.revo-shell .revo-user-control > div:first-child { padding: 0; }
+.revo-shell .revo-members { background: var(--revo-surface); border-left: 1px solid var(--revo-line); }
+.revo-shell .revo-members .revo-members-heading { height: 36px; min-height: 36px; border-bottom: 0; padding: 12px 16px 0; }
+.revo-shell .revo-members h3 { font-size: 11px; letter-spacing: .4px; }
+.revo-shell .revo-members > .overflow-y-auto { padding: 12px; }
+.revo-shell .revo-members [data-testid=member-item] { gap: 8px; padding: 6px 4px; border-radius: 6px; }
+.revo-shell .revo-members [data-testid=member-item] > span { font-weight: 600; }
+.revo-shell .revo-members .opacity-50 { opacity: 1; color: var(--revo-text-muted); }
+.revo-shell .revo-message-history { scroll-padding-block: 24px; }
+.revo-shell .revo-message-group .msg-content:not(.emoji-only) { font-size: 14px; line-height: 20px; }
+.revo-shell .revo-message-meta { margin-bottom: 4px; }
+.revo-shell .revo-message-time { font-size: 11px; line-height: 14px; font-weight: 500; }
+.revo-shell .media-masonry-grid { --masonry-max-width: 32rem; --masonry-tile-max-height: 18rem; }
+.revo-shell .media-masonry-item { border-radius: 12px; border: 1px solid var(--revo-line-strong); background: var(--revo-surface); }
+.revo-shell .revo-compose-divider { margin-inline: 24px; }
+.revo-shell .revo-compose-divider > div:first-child { background: transparent; }
+.revo-shell .revo-compose-divider:hover > div:first-child { background: var(--revo-accent); }
+.revo-shell .revo-composer { margin: 8px 24px max(16px, env(safe-area-inset-bottom)); background: var(--revo-surface); border: 1px solid var(--revo-line-strong); border-radius: 12px; min-height: 56px; }
+.revo-shell .revo-composer:focus-within { border-color: var(--revo-accent); }
+.revo-shell .compose-scroll-row { padding: 8px; gap: 8px; min-height: 54px; border-radius: inherit; }
+.revo-shell .revo-composer .ProseMirror { padding: 8px 0; min-height: 36px; font-size: 14px; line-height: 20px; overflow-wrap: anywhere; }
+.revo-shell .revo-composer .tiptap + .pointer-events-none { padding: 8px 0; font-size: 14px; line-height: 20px; color: var(--revo-text-muted); }
+.revo-shell .revo-attach, .revo-shell .revo-compose-actions > button { width: 36px; height: 36px; border-radius: 6px; }
+.revo-shell .revo-compose-actions { gap: 4px; }
+.revo-shell .revo-send { color: var(--revo-on-accent); background: var(--revo-accent-strong); }
+.revo-shell .revo-send:hover { background: var(--revo-accent-strong); }
+.revo-shell .revo-send:disabled { background: var(--revo-raised); color: var(--revo-text-muted); opacity: 1; }
+.revo-shell .revo-composer > .absolute { left: 0; padding: 0 4px; }
+@media (max-width: 1279px) {
+  .revo-channel-topic { display: none; }
+  .revo-shell .revo-search { width: 36px; padding: 0; justify-content: center; }
+  .revo-search span, .revo-search kbd { display: none; }
+}
+@media (max-width: 767px) {
+  .revo-shell .revo-topbar { padding-inline: 4px; gap: 0; }
+  .revo-shell .revo-header-tools { gap: 0; }
+  .revo-channel-title { max-width: 120px; font-size: 14px; flex-shrink: 1; }
+  .revo-context-header > div { gap: 0; }
+  .revo-context-header > div > div:first-child { gap: 4px; }
+  .revo-shell .revo-search, .revo-shell .revo-hub-button, .revo-shell .revo-members-toggle { width: 44px; height: 44px; padding: 0; border: 0; background: transparent; }
+  .revo-shell .revo-channel-actions button { width: 32px; height: 44px; }
+  .revo-shell .revo-channel-actions { gap: 0; }
+  .revo-shell .revo-channels { width: min(320px, calc(100vw - 44px)) !important; padding-top: env(safe-area-inset-top); }
+  .revo-shell .revo-channels [data-testid=channel-item] { min-height: 44px; }
+  .revo-shell .revo-user-control { min-height: 72px; padding-bottom: max(8px, env(safe-area-inset-bottom)); }
+  .revo-shell .revo-user-control button, .revo-shell .revo-voice-dock button { min-width: 44px; min-height: 44px; }
+  .revo-shell .revo-message-group { gap: 8px; }
+  .revo-shell .revo-message-group > div:first-child { flex-shrink: 0; }
+  .revo-shell .revo-composer { margin: 8px 12px max(12px, env(safe-area-inset-bottom)); }
+  .revo-shell .compose-scroll-row { gap: 4px; padding: 4px; align-items: flex-end; }
+  .revo-shell .revo-composer .ProseMirror, .revo-shell .revo-composer .tiptap + .pointer-events-none { font-size: 16px; padding: 12px 0; }
+  .revo-shell .revo-attach, .revo-shell .revo-compose-actions > button { width: 44px; height: 44px; }
+  .revo-shell .revo-compose-actions { gap: 0; }
+  .revo-shell .revo-compose-divider { margin-inline: 12px; }
+}
+
+/* furia championship tribute */
+@keyframes revo-furia-kenburns { from { transform: scale(1.04) translate3d(0,0,0); } to { transform: scale(1.16) translate3d(-2%,-1.5%,0); } }
+@keyframes revo-furia-shimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
+@keyframes revo-furia-glow { 0%,100% { box-shadow: 0 0 0 2px var(--revo-gold), 0 0 14px color-mix(in srgb, var(--revo-gold) 35%, transparent); } 50% { box-shadow: 0 0 0 2px var(--revo-gold), 0 0 26px color-mix(in srgb, var(--revo-gold) 70%, transparent); } }
+@keyframes revo-furia-rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+@keyframes revo-furia-breathe { 0%,100% { transform: scale(1); filter: drop-shadow(0 0 18px #ffffff22); } 50% { transform: scale(1.035); filter: drop-shadow(0 0 30px color-mix(in srgb, var(--revo-gold) 45%, transparent)); } }
+
+.revo-furia-title { font-family: Alatsi, Inter, sans-serif; font-size: clamp(28px, 3.2vw, 44px); line-height: .95; letter-spacing: .03em; text-transform: uppercase; color: #fff; background: linear-gradient(100deg, #fff 0%, #fff 38%, var(--revo-gold) 50%, #fff 62%, #fff 100%); background-size: 200% 100%; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; animation: revo-furia-shimmer 6s linear infinite; }
+.revo-furia-subtitle { font-size: 15px; font-weight: 700; color: var(--revo-gold); }
+.revo-furia-kicker { font-size: 11px; letter-spacing: .28em; text-transform: uppercase; color: var(--revo-text-soft); }
+.revo-furia-goat { font-size: 13px; color: var(--revo-text-soft); font-style: italic; }
+.revo-furia-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; animation: revo-furia-kenburns 24s ease-in-out infinite alternate; will-change: transform; }
+.revo-furia-shade { position: absolute; inset: 0; background: linear-gradient(90deg, #000 0%, #000000e6 32%, #00000080 62%, #00000033 100%), linear-gradient(0deg, #000 0%, transparent 45%); }
+
+.revo-furia-hero { position: relative; overflow: hidden; width: min(100%, 880px); min-height: 320px; border-radius: 20px; border: 1px solid color-mix(in srgb, var(--revo-gold) 45%, transparent); background: #000; display: flex; flex-direction: column; justify-content: space-between; padding: 28px; gap: 24px; box-shadow: 0 24px 60px #000a; }
+.revo-furia-hero-content { position: relative; display: flex; align-items: center; gap: 22px; animation: revo-furia-rise .6s ease-out both; }
+.revo-furia-hero-logo { width: 92px; height: auto; flex-shrink: 0; animation: revo-furia-breathe 4.5s ease-in-out infinite; }
+.revo-furia-roster { position: relative; display: flex; flex-wrap: wrap; gap: 14px; margin: 0; padding: 0; list-style: none; }
+.revo-furia-player { display: flex; flex-direction: column; align-items: center; gap: 6px; width: 76px; animation: revo-furia-rise .6s ease-out both; }
+.revo-furia-player:nth-child(2) { animation-delay: .08s; } .revo-furia-player:nth-child(3) { animation-delay: .16s; } .revo-furia-player:nth-child(4) { animation-delay: .24s; } .revo-furia-player:nth-child(5) { animation-delay: .32s; }
+.revo-furia-face { display: block; width: 60px; height: 60px; border-radius: 999px; overflow: hidden; box-shadow: 0 0 0 2px #ffffff40; transition: transform .2s ease; }
+.revo-furia-face img { width: 100%; height: 100%; object-fit: cover; transform: scale(2.1); }
+.revo-furia-player:hover .revo-furia-face { transform: scale(1.08); }
+.revo-furia-player span { font-size: 12px; font-weight: 700; color: #fff; }
+.revo-furia-player small { margin-top: -4px; font-size: 10px; color: var(--revo-gold); text-transform: uppercase; letter-spacing: .08em; }
+.revo-furia-player.is-captain { width: 88px; }
+.revo-furia-player.is-captain .revo-furia-face { width: 72px; height: 72px; animation: revo-furia-glow 3s ease-in-out infinite; }
+.revo-furia-player.is-captain span { color: var(--revo-gold); }
+.revo-furia-credit { position: absolute; right: 14px; bottom: 10px; font-size: 10px; color: #ffffff59; }
+
+.revo-furia-strip { position: relative; overflow: hidden; display: flex; align-items: center; gap: 10px; margin: 8px 8px 0; padding: 8px 10px; border-radius: 12px; border: 1px solid color-mix(in srgb, var(--revo-gold) 45%, transparent); background: linear-gradient(110deg, #000 0%, #121212 55%, color-mix(in srgb, var(--revo-gold) 20%, #000) 100%); }
+.revo-furia-strip::after { content: ''; position: absolute; inset: 0; background: linear-gradient(100deg, transparent 30%, #ffffff14 50%, transparent 70%); background-size: 250% 100%; animation: revo-furia-shimmer 5s linear infinite; pointer-events: none; }
+.revo-furia-strip-mark { width: 26px; height: 26px; flex-shrink: 0; filter: invert(1); }
+.revo-furia-strip strong { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: #fff; }
+.revo-furia-strip span { font-size: 11px; color: var(--revo-gold); }
+.revo-furia-strip-avatar { width: 30px; height: 30px; flex-shrink: 0; border-radius: 999px; object-fit: cover; animation: revo-furia-glow 3s ease-in-out infinite; }
+
+.revo-furia-splash { position: fixed; inset: 0; z-index: 0; overflow: hidden; background: #000; }
+.revo-furia-splash .revo-furia-shade { background: radial-gradient(ellipse at 50% 45%, #000000b3 0%, #000000e6 55%, #000 100%); }
+.revo-furia-splash-content { position: absolute; inset: auto 0 10vh; display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center; animation: revo-furia-rise .8s ease-out both; }
+.revo-furia-splash-logo { width: 84px; margin-bottom: 6px; animation: revo-furia-breathe 4.5s ease-in-out infinite; }
+
+@media (max-width: 767px) {
+  .revo-furia-hero { min-height: 0; padding: 20px; border-radius: 16px; }
+  .revo-furia-hero-content { gap: 14px; }
+  .revo-furia-hero-logo { width: 64px; }
+  .revo-furia-player { width: 58px; } .revo-furia-face { width: 46px; height: 46px; }
+  .revo-furia-player.is-captain { width: 66px; } .revo-furia-player.is-captain .revo-furia-face { width: 56px; height: 56px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .revo-furia-bg, .revo-furia-title, .revo-furia-hero-logo, .revo-furia-splash-logo, .revo-furia-strip::after, .revo-furia-strip-avatar, .revo-furia-player, .revo-furia-face, .revo-furia-hero-content, .revo-furia-splash-content { animation: none; }
+}

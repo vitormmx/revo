@@ -74,7 +74,7 @@ const Category = memo(({ categoryId }: TCategoryProps) => {
         transition,
         opacity: isDragging ? 0.5 : 1
       }}
-      className="mb-4"
+      className="revo-category mb-3"
       data-testid={TestId.CATEGORY_ITEM}
       data-category-id={category.id}
     >
@@ -126,7 +126,7 @@ const Categories = memo(() => {
   const categories = useCategories();
 
   return (
-    <div className="flex-1 overflow-y-auto p-2">
+    <div className="revo-categories flex-1">
       <SidebarDnd>
         {categories.map((category) => (
           <Category key={category.id} categoryId={category.id} />

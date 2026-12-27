@@ -84,5 +84,13 @@
   "failedLoadThreads": "Failed to load threads",
   "loadMoreThreads": "Load more",
   "closeConversation": "Close conversation",
-  "couldNotCloseDM": "Could not close direct message"
+  "couldNotCloseDM": "Could not close direct message",
+  "youAreSharing": "You are sharing your screen",
+  "stopSharingShort": "Stop",
+  "stopSharingLong": "Stop sharing",
+  "cameraShort": "Camera",
+  "screenShort": "Screen",
+  "leaveCall": "Leave call",
+  "leaveWhileSharingTitle": "Leave the call?",
+  "leaveWhileSharingMsg": "You are sharing your screen. Leaving the call also stops the stream. To stop only the stream, use the Stop sharing button."
 }

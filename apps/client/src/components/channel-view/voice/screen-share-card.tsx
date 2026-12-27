@@ -159,12 +159,12 @@ const ScreenShareCard = memo(
       <div
         ref={containerRef}
         className={cn(
-          'relative bg-black group/screen-share-card',
+          'revo-screen-share relative bg-black group/screen-share-card',
           'flex items-center justify-center',
           'size-full',
           isFullscreen
             ? 'rounded-none border-none'
-            : 'rounded overflow-hidden border border-border',
+            : 'rounded-xl overflow-hidden border border-[var(--revo-line-strong)]',
           className
         )}
         onWheel={handleWheel}
@@ -209,7 +209,7 @@ const ScreenShareCard = memo(
           className={cn(
             'absolute top-0 right-0 z-10 justify-end',
             density.inset,
-            'hidden group-hover/screen-share-card:flex',
+            'flex',
             'has-[[data-state=open]]:flex'
           )}
         >
@@ -274,15 +274,16 @@ const ScreenShareCard = memo(
 
         <div
           className={cn(
-            'absolute bottom-0 left-0 right-0',
+            'revo-screen-title absolute top-0 left-0 right-0',
             density.inset,
-            'hidden group-hover/screen-share-card:flex'
+            'flex'
           )}
         >
           <div className={cardBadgeClass(isCompact)}>
+            <span className="revo-live-badge">AO VIVO</span>
             <Monitor className="text-white shrink-0 size-3" />
             <p className={cn('leading-none truncate', density.label)}>
-              {user.name}'s screen
+              Tela de {user.name}
               {isHovered && isOwnUser && (
                 <OwnScreenShareInfo
                   videoRef={screenShareRef}

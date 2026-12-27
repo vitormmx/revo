@@ -84,5 +84,13 @@
   "failedLoadThreads": "Impossibile caricare i thread",
   "loadMoreThreads": "Carica altri",
   "closeConversation": "Chiudi conversazione",
-  "couldNotCloseDM": "Impossibile chiudere il messaggio diretto"
+  "couldNotCloseDM": "Impossibile chiudere il messaggio diretto",
+  "youAreSharing": "Stai condividendo lo schermo",
+  "stopSharingShort": "Interrompi",
+  "stopSharingLong": "Interrompi condivisione",
+  "cameraShort": "Fotocamera",
+  "screenShort": "Schermo",
+  "leaveCall": "Esci dalla chiamata",
+  "leaveWhileSharingTitle": "Uscire dalla chiamata?",
+  "leaveWhileSharingMsg": "Stai condividendo lo schermo. Uscire dalla chiamata interrompe anche la condivisione. Per interrompere solo la condivisione, usa il pulsante Interrompi condivisione."
 }

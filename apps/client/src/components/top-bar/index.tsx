@@ -2,86 +2,95 @@ import {
   useCurrentVoiceChannelId,
   useIsCurrentVoiceChannelSelected
 } from '@/features/server/channels/hooks';
-import { usePublicServerSettings } from '@/features/server/hooks';
-import { useDesktopServerList } from '@/hooks/use-desktop-server-list';
-import { cn } from '@/lib/utils';
+import {
+  useDmsOpen,
+  usePublicServerSettings,
+  useServerName
+} from '@/features/server/hooks';
 import { PluginSlot } from '@sharkord/shared';
 import { Button, Tooltip } from '@sharkord/ui';
-import { PanelRight, PanelRightClose, Trophy } from 'lucide-react';
-import { memo, useState } from 'react';
+import { Menu, Users } from 'lucide-react';
+import { memo, type Ref } from 'react';
 import { useTranslation } from 'react-i18next';
-import { PickemModal } from '../pickem/pickem-modal';
 import { PluginSlotRenderer } from '../plugin-slot-renderer';
-import { RevoBrand } from '../revo-brand';
 import { ServerSearch } from './server-search';
 import { VoiceButtons } from './voice-buttons';
 
 type TTopBarProps = {
   onToggleRightSidebar: () => void;
+  onToggleChannels: () => void;
+  headerRef: Ref<HTMLDivElement>;
   isOpen: boolean;
+  channelsOpen: boolean;
 };
 
-const TopBar = memo(({ onToggleRightSidebar, isOpen }: TTopBarProps) => {
-  const { t } = useTranslation('topbar');
-  const isCurrentVoiceChannelSelected = useIsCurrentVoiceChannelSelected();
-  const currentVoiceChannelId = useCurrentVoiceChannelId();
-  const settings = usePublicServerSettings();
-  const { isDesktop } = useDesktopServerList();
-  const [pickemOpen, setPickemOpen] = useState(false);
+const TopBar = memo(
+  ({
+    onToggleRightSidebar,
+    onToggleChannels,
+    headerRef,
+    isOpen,
+    channelsOpen
+  }: TTopBarProps) => {
+    const { t } = useTranslation('topbar');
+    const isCurrentVoiceChannelSelected = useIsCurrentVoiceChannelSelected();
+    const currentVoiceChannelId = useCurrentVoiceChannelId();
+    const settings = usePublicServerSettings();
+    const serverName = useServerName();
+    const dmsOpen = useDmsOpen();
 
-  return (
-    <div
-      className={cn(
-        'revo-topbar h-12 w-full grid-cols-[1fr_minmax(320px,1.4fr)_1fr] items-center border-b border-border bg-card px-4 transition-all duration-300 ease-in-out gap-2',
-        isDesktop ? 'grid' : 'hidden lg:grid'
-      )}
-    >
-      <div className="flex min-w-0 items-center gap-2">
-        <RevoBrand />
+    return (
+      <header className="revo-topbar flex h-14 w-full shrink-0 items-center gap-2 border-b border-border bg-card px-3 md:gap-3 md:px-4">
         <Button
+          id="revo-channels-trigger"
           variant="ghost"
-          size="sm"
-          onClick={() => setPickemOpen(true)}
-          className="h-7 px-2.5 gap-1.5 text-amber-400 hover:text-amber-300 hover:bg-amber-500/10"
+          size="icon"
+          className="size-11 shrink-0 md:hidden"
+          onClick={onToggleChannels}
+          aria-label="Canais"
+          aria-controls="revo-channels-drawer"
+          aria-expanded={channelsOpen}
         >
-          <Trophy className="w-3.5 h-3.5" />
-          <span className="text-xs font-semibold">Pick&apos;Em</span>
+          <Menu className="size-5" />
         </Button>
-      </div>
-      <PickemModal open={pickemOpen} onClose={() => setPickemOpen(false)} />
-
-      <div className="flex items-center justify-center">
-        {settings?.enableSearch && <ServerSearch />}
-      </div>
-
-      <div className="flex min-w-0 items-center justify-end gap-2">
-        <PluginSlotRenderer slotId={PluginSlot.TOPBAR_RIGHT} />
-        {isCurrentVoiceChannelSelected && currentVoiceChannelId && (
-          <VoiceButtons currentVoiceChannelId={currentVoiceChannelId} />
-        )}
-        <Button
-          variant="ghost"
-          size="sm"
-          onClick={onToggleRightSidebar}
-          className="h-7 px-2 transition-all duration-200 ease-in-out"
+        <div
+          ref={headerRef}
+          className="revo-header-target flex min-w-0 flex-1 items-center"
         >
-          {isOpen ? (
-            <Tooltip content={t('closeMembersSidebar')}>
-              <div>
-                <PanelRightClose className="w-4 h-4 transition-transform duration-200 ease-in-out" />
-              </div>
-            </Tooltip>
-          ) : (
-            <Tooltip content={t('openMembersSidebar')}>
-              <div>
-                <PanelRight className="w-4 h-4 transition-transform duration-200 ease-in-out" />
-              </div>
-            </Tooltip>
+          <span className="revo-header-fallback truncate text-base font-semibold">
+            {dmsOpen ? 'Mensagens diretas' : serverName}
+          </span>
+        </div>
+        <div className="revo-header-tools flex shrink-0 items-center gap-2">
+          {settings?.enableSearch && <ServerSearch />}
+          <div className="revo-topbar-plugins flex items-center gap-1">
+            <PluginSlotRenderer slotId={PluginSlot.TOPBAR_RIGHT} />
+          </div>
+          {isCurrentVoiceChannelSelected && currentVoiceChannelId && (
+            <VoiceButtons currentVoiceChannelId={currentVoiceChannelId} />
           )}
-        </Button>
-      </div>
-    </div>
-  );
-});
+          <Tooltip
+            content={
+              isOpen ? t('closeMembersSidebar') : t('openMembersSidebar')
+            }
+          >
+            <Button
+              variant="ghost"
+              size="icon"
+              onClick={onToggleRightSidebar}
+              aria-label={
+                isOpen ? t('closeMembersSidebar') : t('openMembersSidebar')
+              }
+              aria-pressed={isOpen}
+              className="revo-members-toggle size-9 shrink-0 aria-pressed:bg-muted"
+            >
+              <Users className="size-4" />
+            </Button>
+          </Tooltip>
+        </div>
+      </header>
+    );
+  }
+);
 
 export { TopBar };

@@ -1,5 +1,6 @@
 import { TextChannel } from '@/components/channel-view/text';
 import { VoiceChannel } from '@/components/channel-view/voice';
+import { FuriaTribute } from '@/components/furia-tribute';
 import { PluginPageRenderer } from '@/components/plugin-page-renderer';
 import { PluginSlotRenderer } from '@/components/plugin-slot-renderer';
 import { ThreadContent } from '@/components/thread-sidebar/thread-content';
@@ -17,8 +18,7 @@ import {
 } from '@/features/server/hooks';
 import { useThreadsOpen } from '@/features/server/threads/hooks';
 import { ChannelType, PluginSlot } from '@sharkord/shared';
-import { Alert, AlertDescription } from '@sharkord/ui';
-import { AlertTriangle, ArrowLeft, ArrowRight } from 'lucide-react';
+import { ArrowLeft, ArrowRight } from 'lucide-react';
 import { memo, useCallback, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 
@@ -144,19 +144,19 @@ const ContentWrapper = memo(
       content = (
         <>
           <div className="flex-col gap-2 h-full w-full hidden lg:flex overflow-auto">
+            <div className="flex justify-center p-8">
+              <FuriaTribute variant="hero" />
+            </div>
             <PluginSlotRenderer slotId={PluginSlot.HOME_SCREEN} />
           </div>
-          <div className="flex flex-col items-center justify-center h-full gap-6 p-8 text-center md:hidden">
+          <div className="flex flex-col items-center justify-center h-full gap-6 p-8 text-center lg:hidden">
+            <FuriaTribute variant="hero" />
             <div className="flex flex-col gap-2">
               <h2 className="text-2xl font-semibold text-foreground">
                 {t('welcomeToServer', { name: serverName })}
               </h2>
             </div>
-            <Alert variant="destructive" className="max-w-md">
-              <AlertTriangle />
-              <AlertDescription>{t('mobileNotOptimized')}</AlertDescription>
-            </Alert>
-            <div className="flex flex-col gap-3 text-sm text-muted-foreground">
+            <div className="flex flex-col gap-3 text-sm text-muted-foreground md:hidden">
               <div className="flex items-center gap-2">
                 <span className="text-lg">
                   <ArrowRight />

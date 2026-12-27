@@ -2,7 +2,7 @@ import { UserContextMenu } from '@/components/context-menus/user';
 import { PluginSlotRenderer } from '@/components/plugin-slot-renderer';
 import { ResizableSidebar } from '@/components/resizable-sidebar';
 import { UserAvatar } from '@/components/user-avatar';
-import { useUserRoleColor, useUsers } from '@/features/server/users/hooks';
+import { useUserById, useUserRoleColor, useUsers } from '@/features/server/users/hooks';
 import { LocalStorageKey } from '@/helpers/storage';
 import { cn } from '@/lib/utils';
 import {
@@ -29,6 +29,8 @@ type TUserProps = {
 const User = memo(({ userId, name, banned }: TUserProps) => {
   const pluginProps = useMemo(() => ({ userId }), [userId]);
   const roleColor = useUserRoleColor(userId);
+  const user = useUserById(userId);
+  const { t } = useTranslation('common');
 
   return (
     <UserPopover userId={userId}>
@@ -38,15 +40,18 @@ const User = memo(({ userId, name, banned }: TUserProps) => {
           className="flex items-center gap-3 rounded px-2 py-1.5 hover:bg-accent select-none min-w-0"
         >
           <UserAvatar userId={userId} className="h-8 w-8 shrink-0" />
+          <div className="min-w-0 flex-1">
           <span
             className={cn(
-              'text-sm text-foreground truncate',
+              'block text-sm font-semibold text-foreground truncate',
               banned && 'line-through text-muted-foreground'
             )}
             style={roleColor && !banned ? { color: roleColor } : undefined}
           >
             {name}
           </span>
+          <span className="block truncate text-xs text-muted-foreground">{t(user?.status === UserStatus.OFFLINE ? 'memberOffline' : 'memberOnline')}</span>
+          </div>
 
           <PluginSlotRenderer
             slotId={PluginSlot.MEMBER_LIST_ITEM}
@@ -93,7 +98,7 @@ const RightSidebar = memo(
         isOpen={isOpen}
         className={cn('revo-members h-full', className)}
       >
-        <div className="flex h-12 items-center border-b border-border px-4">
+        <div className="revo-members-heading flex h-9 shrink-0 items-center px-4">
           <h3 className="text-sm font-semibold text-foreground">
             {t('membersHeader', { count: usersCount })}
           </h3>

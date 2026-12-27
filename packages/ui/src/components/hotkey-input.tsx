@@ -59,16 +59,35 @@ const HotkeyInput = React.memo(
         return;
       }
 
+      const MODIFIER_CODES = new Set([
+        'AltLeft',
+        'AltRight',
+        'ControlLeft',
+        'ControlRight',
+        'ShiftLeft',
+        'ShiftRight',
+        'MetaLeft',
+        'MetaRight'
+      ]);
+      let pendingModifier: string | null = null;
+
       const handleKeyDown = (event: KeyboardEvent) => {
         event.preventDefault();
         event.stopPropagation();
 
         if (event.code === 'Escape') {
+          pendingModifier = null;
           setRecording(false);
 
           return;
         }
 
+        if (MODIFIER_CODES.has(event.code)) {
+          pendingModifier = event.code;
+          return;
+        }
+
+        pendingModifier = null;
         const combo = comboFromKeyboardEvent(event);
 
         if (combo) {
@@ -76,7 +95,32 @@ const HotkeyInput = React.memo(
         }
       };
 
+      const handleKeyUp = (event: KeyboardEvent) => {
+        if (!pendingModifier) return;
+        event.preventDefault();
+        event.stopPropagation();
+        const code = pendingModifier;
+        pendingModifier = null;
+        assign(code);
+      };
+
       const handleMouseDown = (event: MouseEvent) => {
+        if (event.button === 1 || event.button === 3 || event.button === 4) {
+          event.preventDefault();
+          event.stopPropagation();
+          const mouseMap: Record<number, string> = {
+            1: 'Mouse3',
+            3: 'Mouse4',
+            4: 'Mouse5'
+          };
+          const mapped = mouseMap[event.button];
+          if (mapped) {
+            pendingModifier = null;
+            assign(mapped);
+            return;
+          }
+        }
+
         const { target } = event;
         const container = containerRef.current;
 
@@ -84,6 +128,7 @@ const HotkeyInput = React.memo(
           return;
         }
 
+        pendingModifier = null;
         setRecording(false);
       };
 
@@ -96,10 +141,12 @@ const HotkeyInput = React.memo(
       }
 
       window.addEventListener('keydown', handleKeyDown, true);
+      window.addEventListener('keyup', handleKeyUp, true);
       window.addEventListener('mousedown', handleMouseDown, true);
 
       return () => {
         window.removeEventListener('keydown', handleKeyDown, true);
+        window.removeEventListener('keyup', handleKeyUp, true);
         window.removeEventListener('mousedown', handleMouseDown, true);
 
         if (keyboard && keyboard.unlock) {

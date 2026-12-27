@@ -20,7 +20,7 @@ const HotkeySourceController = memo(() => {
   const hotkeysEnabled = useHotkeysEnabled();
 
   useEffect(() => {
-    if (!hotkeysEnabled || !serverId) {
+    if ((!hotkeysEnabled && !isDesktopApp()) || !serverId) {
       return;
     }
 

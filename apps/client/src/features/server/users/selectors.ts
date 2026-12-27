@@ -16,9 +16,17 @@ const STATUS_ORDER: Record<string, number> = {
 export const ownUserIdSelector = (state: IRootState) => state.server.ownUserId;
 
 export const usersSelector = createSelector(
-  (state: IRootState) => state.server.users,
-  (users) => {
-    return [...users].sort((a, b) => {
+  [
+    (state: IRootState) => state.server.users,
+    (state: IRootState) => state.server.nicknames
+  ],
+  (users, nicknames) => {
+    const withNicks = users.map((u) => {
+      const nick = nicknames?.[String(u.id)];
+      return nick ? { ...u, name: nick } : u;
+    });
+
+    return withNicks.sort((a, b) => {
       const aBanned = Boolean(a.banned);
       const bBanned = Boolean(b.banned);
 

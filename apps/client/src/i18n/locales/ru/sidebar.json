@@ -84,5 +84,13 @@
   "failedLoadThreads": "Не удалось загрузить ветки",
   "loadMoreThreads": "Загрузить ещё",
   "closeConversation": "Закрыть беседу",
-  "couldNotCloseDM": "Не удалось закрыть личное сообщение"
+  "couldNotCloseDM": "Не удалось закрыть личное сообщение",
+  "youAreSharing": "Вы демонстрируете экран",
+  "stopSharingShort": "Стоп",
+  "stopSharingLong": "Остановить демонстрацию",
+  "cameraShort": "Камера",
+  "screenShort": "Экран",
+  "leaveCall": "Выйти из звонка",
+  "leaveWhileSharingTitle": "Выйти из звонка?",
+  "leaveWhileSharingMsg": "Вы демонстрируете экран. Выход из звонка также остановит демонстрацию. Чтобы остановить только демонстрацию, нажмите кнопку Остановить демонстрацию."
 }

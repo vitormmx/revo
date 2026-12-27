@@ -154,7 +154,9 @@ const extractMessageOpenGraph = (
 
       const preview: TFoundOpenGraph = {
         key: `open-graph:${normalizedUrl}:${index}`,
-        url: metadataEntry.url,
+        // the metadata scraper stores urls html-escaped, which turned every
+        // `&` in a query string into `&amp;` and opened the wrong page
+        url: metadataEntry.url.replaceAll('&amp;', '&'),
         hostname: getDisplayHostname(metadataEntry.url),
         title: metadataEntry.title,
         siteName: metadataEntry.siteName,

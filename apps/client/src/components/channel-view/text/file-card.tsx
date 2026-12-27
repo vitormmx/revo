@@ -1,8 +1,10 @@
+import { downloadFile } from '@/helpers/download-file';
 import { cn } from '@/lib/utils';
 import { FileCategory, getFileCategory } from '@sharkord/shared';
-import { Button } from '@sharkord/ui';
+import { Button, Tooltip } from '@sharkord/ui';
 import { filesize } from 'filesize';
 import {
+  Download,
   File,
   FileImage,
   FileMusic,
@@ -11,6 +13,7 @@ import {
   Trash
 } from 'lucide-react';
 import { memo, useCallback, useMemo } from 'react';
+import { useTranslation } from 'react-i18next';
 
 type TFileIconProps = {
   extension: string;
@@ -48,6 +51,8 @@ const FileCard = ({
   href,
   onRemove
 }: TFileCardProps) => {
+  const { t } = useTranslation('common');
+
   const onRemoveClick = useCallback(
     (e: React.MouseEvent) => {
       if (onRemove) {
@@ -58,11 +63,24 @@ const FileCard = ({
     [onRemove]
   );
 
+  const onDownloadClick = useCallback(
+    (e: React.MouseEvent) => {
+      e.preventDefault();
+      e.stopPropagation();
+
+      if (href) {
+        downloadFile(href, name);
+      }
+    },
+    [href, name]
+  );
+
   return (
     <a
       className="flex max-w-sm items-center gap-3 rounded-lg border border-border bg-background p-2 select-none transition-all duration-200 hover:border-primary/50 hover:bg-accent hover:shadow-md"
       href={href}
       target="_blank"
+      rel="noreferrer"
     >
       <div className="flex shrink-0 items-center justify-center rounded-md bg-muted p-2 transition-colors duration-200">
         <FileIcon extension={extension} />
@@ -77,6 +95,19 @@ const FileCard = ({
         </span>
         <span className="text-xs text-muted-foreground">{filesize(size)}</span>
       </div>
+      {href && (
+        <Tooltip content={t('downloadFile')}>
+          <Button
+            size="icon"
+            variant="ghost"
+            className="h-8 w-8 shrink-0 text-muted-foreground hover:text-foreground"
+            onClick={onDownloadClick}
+            aria-label={t('downloadFile')}
+          >
+            <Download className="h-4 w-4" />
+          </Button>
+        </Tooltip>
+      )}
       {onRemove && (
         <Button
           size="icon"

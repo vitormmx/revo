@@ -13,6 +13,8 @@ type TResizableSidebarProps = {
   className?: string;
   children: ReactNode;
   'data-testid'?: string;
+  id?: string;
+  inert?: boolean;
 };
 
 const ResizableSidebar = memo(

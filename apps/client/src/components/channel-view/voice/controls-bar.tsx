@@ -1,9 +1,9 @@
 import { Protect } from '@/components/protect';
 import { useIsCurrentVoiceChannelSelected } from '@/features/server/channels/hooks';
 import { useChannelCan } from '@/features/server/hooks';
-import { leaveVoice } from '@/features/server/voice/actions';
 import {
   useAlwaysShowVoiceControls,
+  useLeaveVoice,
   useOwnVoiceState,
   useVoice
 } from '@/features/server/voice/hooks';
@@ -15,13 +15,14 @@ import {
   Headphones,
   Mic,
   MicOff,
-  Monitor,
+  MonitorUp,
   PhoneOff,
   ScreenShareOff,
   Video,
   VideoOff
 } from 'lucide-react';
-import { memo, useCallback, useMemo } from 'react';
+import { memo, useMemo } from 'react';
+import { useTranslation } from 'react-i18next';
 import { ControlToggleButton } from './control-toggle-button';
 import { ReactionsButton } from './reactions-button';
 
@@ -30,6 +31,7 @@ type TControlsBarProps = {
 };
 
 const ControlsBar = memo(({ channelId }: TControlsBarProps) => {
+  const { t } = useTranslation('sidebar');
   const {
     toggleMic,
     toggleSound,
@@ -41,6 +43,7 @@ const ControlsBar = memo(({ channelId }: TControlsBarProps) => {
   const channelCan = useChannelCan(channelId);
   const alwaysShowControls = useAlwaysShowVoiceControls();
   const isConnectedToThisChannel = useIsCurrentVoiceChannelSelected();
+  const handleLeaveVoice = useLeaveVoice();
 
   const permissions = useMemo(
     () => ({
@@ -51,32 +54,31 @@ const ControlsBar = memo(({ channelId }: TControlsBarProps) => {
     [channelCan]
   );
 
-  const barClass = alwaysShowControls
-    ? 'relative -mt-3'
-    : 'absolute bottom-0 left-0 right-0 transition-all duration-300 ease-in-out invisible opacity-0 translate-y-4 group-hover/voice-stage:visible group-hover/voice-stage:opacity-100 group-hover/voice-stage:translate-y-0';
+  // the bar stays visible while sharing so the stop button is always one click away
+  const barClass =
+    alwaysShowControls || ownVoiceState.sharingScreen
+      ? 'relative'
+      : 'revo-voice-controls-autohide relative transition-opacity duration-100 md:opacity-0 md:group-hover/voice-stage:opacity-100 focus-within:opacity-100';
 
-  const handleLeaveVoice = useCallback(() => {
-    leaveVoice();
-  }, []);
+  if (!isConnectedToThisChannel) return null;
+
+  const micLabel = ownVoiceState.serverMuted
+    ? t('common:mutedByModerator')
+    : t('muteMic');
 
   return (
     <div
       className={cn(
-        'flex justify-center items-center pointer-events-none gap-2 p-3',
+        'revo-voice-controls mx-4 mb-4 flex shrink-0 flex-wrap items-center justify-center gap-3 rounded-xl border border-[var(--revo-line-strong)] bg-card p-3',
+        'sm:grid sm:grid-cols-[1fr_auto_1fr]',
         barClass
       )}
     >
-      <div
-        className={cn(
-          'flex items-center pointer-events-auto p-1.5',
-          'gap-2 rounded border shadow-xl',
-          'bg-card border-border/50'
-        )}
-      >
+      <div className="revo-voice-control-group flex items-center gap-2 sm:justify-self-start">
         <ControlToggleButton
           enabled={ownVoiceState.micMuted}
-          enabledLabel="Unmute"
-          disabledLabel="Mute"
+          enabledLabel={ownVoiceState.serverMuted ? micLabel : t('unmuteMic')}
+          disabledLabel={micLabel}
           enabledIcon={MicOff}
           disabledIcon={Mic}
           enabledClassName="bg-red-500/20 text-red-500 hover:bg-red-500/30 hover:text-red-500"
@@ -90,20 +92,20 @@ const ControlsBar = memo(({ channelId }: TControlsBarProps) => {
 
         <ControlToggleButton
           enabled={ownVoiceState.soundMuted}
-          enabledLabel="Undeafen"
-          disabledLabel="Deafen"
+          enabledLabel={t('undeafen')}
+          disabledLabel={t('deafen')}
           enabledIcon={HeadphoneOff}
           disabledIcon={Headphones}
           enabledClassName="bg-red-500/20 text-red-500 hover:bg-red-500/30 hover:text-red-500"
           onClick={toggleSound}
         />
+      </div>
 
-        <div className="h-8 border-r-2 border-border" />
-
+      <div className="revo-voice-control-group flex items-center gap-2">
         <ControlToggleButton
           enabled={ownVoiceState.webcamEnabled}
-          enabledLabel="Stop Video"
-          disabledLabel="Start Video"
+          enabledLabel={t('turnOffCamera')}
+          disabledLabel={t('turnOnCamera')}
           enabledIcon={Video}
           disabledIcon={VideoOff}
           enabledClassName="bg-green-500/20 text-green-500 hover:bg-green-500/30 hover:text-green-500"
@@ -114,37 +116,38 @@ const ControlsBar = memo(({ channelId }: TControlsBarProps) => {
         {isScreenShareSupported && (
           <ControlToggleButton
             enabled={ownVoiceState.sharingScreen}
-            enabledLabel="Stop Sharing"
-            disabledLabel="Share Screen"
+            enabledLabel={t('stopScreenShare')}
+            disabledLabel={t('startScreenShare')}
+            enabledText={t('stopSharingLong')}
             enabledIcon={ScreenShareOff}
-            disabledIcon={Monitor}
-            enabledClassName="bg-blue-500/20 text-blue-500 hover:bg-blue-500/30 hover:text-blue-500"
+            disabledIcon={MonitorUp}
+            enabledClassName="bg-[var(--revo-accent)] text-[var(--revo-on-accent)] hover:bg-[var(--revo-accent-soft)] hover:text-[var(--revo-on-accent)] dark:hover:bg-[var(--revo-accent-soft)]"
             onClick={toggleScreenShare}
             disabled={!permissions.canShareScreen}
           />
         )}
 
-        {isConnectedToThisChannel && (
-          <Protect permission={Permission.SEND_VOICE_REACTION}>
-            <div className="h-8 border-r-2 border-border" />
-
-            <ReactionsButton />
-          </Protect>
-        )}
+        <Protect permission={Permission.SEND_VOICE_REACTION}>
+          <ReactionsButton />
+        </Protect>
       </div>
-      <Tooltip content="Disconnect">
-        <Button
-          className={cn(
-            'inline-flex h-auto self-stretch min-w-11 items-center justify-center rounded px-3 border border-border',
-            'pointer-events-auto text-white shadow-xl transition-all',
-            'bg-[#ec4245] hover:bg-[#da373c]'
-          )}
-          onClick={handleLeaveVoice}
-          aria-label="Disconnect"
-        >
-          <PhoneOff className="size-4" fill="currentColor" />
-        </Button>
-      </Tooltip>
+
+      <div className="flex items-center sm:justify-self-end">
+        <Tooltip content={t('disconnectVoice')}>
+          <Button
+            className={cn(
+              'inline-flex h-11 min-w-11 items-center justify-center gap-2 rounded-lg border border-[#ef4444] px-3',
+              'text-[#ffdad7] transition-colors',
+              'bg-[#410004] hover:bg-[#ef4444] hover:text-[var(--revo-bg-deep)]'
+            )}
+            onClick={handleLeaveVoice}
+            aria-label={t('disconnectVoice')}
+          >
+            <PhoneOff className="size-4" />
+            <span className="text-xs font-semibold">{t('leaveCall')}</span>
+          </Button>
+        </Tooltip>
+      </div>
     </div>
   );
 });

@@ -27,7 +27,7 @@ import {
 } from '@sharkord/shared';
 import { Button, Spinner } from '@sharkord/ui';
 import { filesize } from 'filesize';
-import { Paperclip, Reply, Send, Smile, X } from 'lucide-react';
+import { CirclePlus, Reply, Send, Smile, X } from 'lucide-react';
 import {
   memo,
   useCallback,
@@ -269,7 +269,7 @@ const MessageCompose = memo(
     return (
       <div
         ref={containerRef}
-        className="compose-container relative shrink-0 min-h-14 flex flex-col pb-[env(safe-area-inset-bottom)] bg-white/[0.03]"
+        className="compose-container revo-composer relative shrink-0 min-h-14 flex flex-col"
       >
         <UsersTypingIndicator typingUsers={typingUsers} />
 
@@ -277,7 +277,17 @@ const MessageCompose = memo(
           className={`compose-scroll-row flex items-start flex-1 overflow-y-auto cursor-text${uploading ? ' bg-muted' : ''}`}
           onClick={focusInputOnBackdropClick}
         >
-          <div className="flex flex-1 flex-col">
+          <Button
+            size="icon" variant="ghost"
+            className="revo-attach shrink-0"
+            aria-label={t('attachFile')}
+            title={t('attachFile')}
+            disabled={uploading || !canUploadFiles}
+            onClick={openFileDialog}
+          >
+            <CirclePlus className="h-5 w-5" />
+          </Button>
+          <div className="flex min-w-0 flex-1 flex-col">
             {replyTarget && (
               <div className="flex items-center justify-between rounded-md border border-border/60 bg-secondary/40 mx-2 mt-3 px-2 py-1 text-xs">
                 <div className="min-w-0 flex items-center gap-1.5 text-muted-foreground">
@@ -334,7 +344,7 @@ const MessageCompose = memo(
           </div>
 
           <input {...fileInputProps} />
-          <div className="flex items-start pr-4 pt-2 shrink-0 sticky top-0">
+          <div className="revo-compose-actions flex items-start shrink-0 sticky top-0">
             {showPluginSlot && (
               <PluginSlotRenderer
                 slotId={PluginSlot.CHAT_ACTIONS}
@@ -347,21 +357,18 @@ const MessageCompose = memo(
                 size="icon"
                 variant="ghost"
                 disabled={uploading || !canSendMessages}
+                aria-label={t('emoji')}
+                title={t('emoji')}
               >
                 <Smile className="h-4 w-4" />
               </Button>
             </EmojiPicker>
             <Button
               size="icon"
-              variant="ghost"
-              disabled={uploading || !canUploadFiles}
-              onClick={openFileDialog}
-            >
-              <Paperclip className="h-4 w-4" />
-            </Button>
-            <Button
-              size="icon"
-              variant="ghost"
+              variant="default"
+              className="revo-send"
+              aria-label={t('sendMessage')}
+              title={t('sendMessage')}
               onClick={handleSend}
               disabled={uploading || sending || !canSendMessages}
             >

@@ -1,12 +1,9 @@
-import { useDevices } from '@/components/devices-provider/hooks/use-devices';
 import { usePushToTalkActive } from '@/features/app/hooks';
-import { requestScreenShareOptions } from '@/features/dialogs/actions';
 import { useCurrentVoiceChannelId } from '@/features/server/channels/hooks';
 import { SoundType } from '@/features/server/types';
 import { updateOwnVoiceState } from '@/features/server/voice/actions';
 import { useOwnVoiceState } from '@/features/server/voice/hooks';
 import { voiceLogger } from '@/helpers/browser-logger';
-import { isDesktopApp } from '@/helpers/is-desktop-app';
 import { playSound } from '@/helpers/sounds';
 import { getTRPCClient } from '@/lib/trpc';
 import type { TDeviceSettings } from '@/types';
@@ -62,7 +59,6 @@ const useVoiceControls = ({
   const isTogglingSound = useRef(false);
   const isTogglingWebcam = useRef(false);
   const isTogglingScreenShare = useRef(false);
-  const { devices, saveDevices } = useDevices();
   const pendingMicRestoreStateRef = useRef<TPendingMicRestoreState | null>(
     null
   );
@@ -281,23 +277,6 @@ const useVoiceControls = ({
     const trpc = getTRPCClient();
     let screenShareOptions: TScreenShareOptions | undefined;
 
-    if (newState && isDesktopApp()) {
-      const chosen = await requestScreenShareOptions({ settings: devices });
-
-      if (!chosen) {
-        isTogglingScreenShare.current = false;
-
-        return;
-      }
-
-      saveDevices(chosen);
-
-      screenShareOptions = {
-        settings: chosen,
-        systemAudio: chosen.shareSystemAudio
-      };
-    }
-
     voiceLogger.info('screen: toggle requested', { sharing: newState });
 
     if (!newState) {
@@ -359,8 +338,6 @@ const useVoiceControls = ({
   }, [
     t,
     ownVoiceState.sharingScreen,
-    devices,
-    saveDevices,
     startScreenShareStream,
     stopScreenShareStream
   ]);

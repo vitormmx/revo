@@ -79,9 +79,12 @@ const Reaction = memo(
           size="sm"
           variant="outline"
           onClick={handleClick}
+          aria-pressed={isUserReacted}
           className={cn(
-            'flex items-center gap-1 h-9',
-            isUserReacted ? 'border-border' : 'border-none'
+            'revo-reaction flex items-center gap-1.5 h-7 rounded-full px-2.5 text-xs',
+            isUserReacted
+              ? 'border-violet-500 bg-[var(--revo-accent-bg)] text-[var(--revo-text)]'
+              : 'border-border bg-muted text-muted-foreground'
           )}
         >
           <Emoji emoji={emoji} file={file} />
@@ -170,7 +173,7 @@ const MessageReactions = memo(
     if (!aggregatedReactions.length) return null;
 
     return (
-      <div className="mt-1 flex flex-wrap gap-1">
+      <div className="mt-2 flex flex-wrap gap-2">
         {aggregatedReactions.map((reaction) => (
           <Reaction
             key={reaction.emoji}
